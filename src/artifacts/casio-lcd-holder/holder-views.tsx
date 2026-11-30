@@ -1,8 +1,13 @@
-import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useTransform } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useMotionValueEvent,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import type { MotionValue } from "framer-motion";
 
-import frontEmptyPhoto from "@/artifacts/casio-lcd-holder/lcd-holder-front-empty.webp";
+import frontRetainerPhoto from "@/artifacts/casio-lcd-holder/lcd-holder-front-retainers.webp";
 import frontTabBase from "@/artifacts/casio-lcd-holder/lcd-holder-front-tab-underlay.webp";
 import frontPhoto from "@/artifacts/casio-lcd-holder/lcd-holder-front.webp";
 import screenPhoto from "@/artifacts/casio-lcd-holder/lcd-screen.webp";
@@ -11,11 +16,11 @@ import rearPhoto from "@/artifacts/casio-lcd-holder/lcd-holder-rear.webp";
 
 export const holderViewWidth = 1280;
 export const holderViewHeight = 1200;
+export const retainingTabReleaseThreshold = 0.64;
 
 const photoSize = holderViewWidth;
 const frameRadius = 74;
 const bendStripCount = 8;
-const screenReleaseOffset = 40;
 const frontCamera = { x: 640, y: 616, shiftX: 16, rotation: 2, scale: 1.52 };
 const frontCameraRadians = (frontCamera.rotation * Math.PI) / 180;
 const frontCameraCosine = Math.cos(frontCameraRadians);
@@ -23,17 +28,11 @@ const frontCameraSine = Math.sin(frontCameraRadians);
 
 const frontView = {
   photo: "casio-lcd-holder-front-photo",
-  emptyPhoto: "casio-lcd-holder-front-empty-photo",
+  retainers: "casio-lcd-holder-front-retainers",
   frame: "casio-lcd-holder-front-frame",
   top: 16,
   camera: `translate(${frontCamera.shiftX} 0) translate(${frontCamera.x} ${frontCamera.y}) rotate(${frontCamera.rotation}) scale(${frontCamera.scale}) translate(${-frontCamera.x} ${-frontCamera.y})`,
 };
-const frontMatMask = "casio-lcd-holder-front-mat-mask";
-const frontMatKey = "casio-lcd-holder-front-mat-key";
-const frontMatBounds = { x: 350, y: 450, width: 570, height: 355 };
-// ABOUTME: Register two rows of mat from below the holder to the grid around the front opening.
-const frontMatPlacement =
-  "matrix(0.99419 -0.00079 -0.00083 0.98491 -35.38 -435.95)";
 const rearView = {
   photo: "casio-lcd-holder-rear-photo",
   frame: "casio-lcd-holder-rear-frame",
@@ -85,14 +84,19 @@ const screenSections = [
 ];
 const contactDots = [123.8, 143.6, 162.8];
 const frontScreenShadow = "casio-lcd-holder-front-screen-shadow";
+const frontScreenContactShadow = "casio-lcd-holder-front-screen-contact-shadow";
 const upperRailClip = "casio-lcd-holder-upper-rail";
 const lowerRailClip = "casio-lcd-holder-lower-rail";
 const frontTabClip = "casio-lcd-holder-front-clip";
+const frontTabMatMask = "casio-lcd-holder-front-tab-mat-mask";
+const frontTabMatBounds = { x: 530, y: 742, width: 208, height: 69 };
+// ABOUTME: Align clean rows from the same photo with the grid behind the bending tab.
+const frontTabMatPlacement =
+  "matrix(0.99419 -0.00079 -0.00083 0.98491 -35.38 -435.95)";
 const upperRailOutline =
   "M379 487 L858 466 Q864 470 863 489 L575 503 Q560 503 553 494 L498 495 Q488 496 483 504 L392 513 L384 513 Z";
 const lowerRailOutline =
   "M391 759 L494 758 L535 756 L535 783 L388 786 Z M731 748 L761 746 L870 741 L888 751 L876 765 L731 773 Z";
-const rearLipClip = "casio-lcd-holder-rear-lip";
 const rearLipTop =
   "Q525 846 533 841 Q539 837 553 837 L752 836 Q764 836 767 845 L772 856";
 const rearTab = {
@@ -108,6 +112,8 @@ const frontTab = {
   right: 731,
   bend: 16,
 };
+const screenReleaseOffset =
+  frontTab.bend * frontCamera.scale * frontCameraCosine;
 
 type ViewProps = {
   className?: string;
@@ -140,6 +146,13 @@ const restingScreenBounds = (() => {
   return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y };
 })();
 
+const screenPivot = {
+  x: restingScreenBounds.x + restingScreenBounds.width / 2,
+  y: frontView.top + restingScreenBounds.y + restingScreenBounds.height / 2,
+};
+const getScreenRotation = (angle: number) =>
+  `rotate(${angle} ${screenPivot.x} ${screenPivot.y})`;
+
 export const getScreenBounds = (releaseProgress: number) => ({
   ...restingScreenBounds,
   y: restingScreenBounds.y + releaseProgress * screenReleaseOffset,
@@ -155,6 +168,9 @@ const PhotoClip = ({ id, top }: { id: string; top: number }) => (
     />
   </clipPath>
 );
+
+const getTabOpacity = (progress: number) =>
+  Math.min(1, Math.abs(progress) / 0.08);
 
 const ScreenAssembly = () => (
   <g transform={screenPlacement}>
@@ -261,7 +277,7 @@ const BentTab = ({
 
 export const HolderRearView = ({ className, tabProgress }: ViewProps) => {
   const { photo, frame } = rearView;
-  const tabOpacity = useTransform(tabProgress, [0, 0.08], [0, 1]);
+  const tabOpacity = useTransform(tabProgress, getTabOpacity);
 
   return (
     <svg
@@ -274,9 +290,6 @@ export const HolderRearView = ({ className, tabProgress }: ViewProps) => {
     >
       <defs>
         <PhotoClip id={frame} top={rearView.top} />
-        <clipPath id={rearLipClip}>
-          <path d={`M522 859 ${rearLipTop} L772 861 L522 861 Z`} />
-        </clipPath>
         <image
           id={photo}
           href={rearPhoto.src}
@@ -288,25 +301,12 @@ export const HolderRearView = ({ className, tabProgress }: ViewProps) => {
         <g transform={rearView.camera}>
           <use href={`#${photo}`} />
           <motion.g style={{ opacity: tabOpacity }}>
-            <g clipPath={`url(#${rearLipClip})`}>
-              <svg
-                x={522}
-                y={836}
-                width={250}
-                height={25}
-                viewBox="486 836 35 25"
-                preserveAspectRatio="none"
-                overflow="hidden"
-              >
-                <use href={`#${photo}`} />
-              </svg>
-            </g>
             <image
               href={rearTabBase.src}
               x={470}
-              y={846}
-              width={353}
-              height={65}
+              y={836}
+              width={rearTabBase.width}
+              height={rearTabBase.height}
             />
             <BentTab photoId={photo} tab={rearTab} progress={tabProgress} />
           </motion.g>
@@ -320,16 +320,20 @@ export const HolderFrontView = ({
   className,
   tabProgress,
   screenRelease,
+  screenReleased,
+  screenAngle,
   screenX,
   screenY,
 }: ViewProps & {
   screenRelease: MotionValue<number>;
+  screenReleased: boolean;
+  screenAngle: MotionValue<number>;
   screenX: MotionValue<number>;
   screenY: MotionValue<number>;
 }) => {
-  const { photo, emptyPhoto, frame } = frontView;
-  const [screenOverLip, setScreenOverLip] = useState(false);
-  const tabOpacity = useTransform(tabProgress, [0, 0.08], [0, 1]);
+  const { photo, retainers, frame } = frontView;
+  const rotatingScreen = useRef<SVGGElement>(null);
+  const tabOpacity = useTransform(tabProgress, getTabOpacity);
   const restingTabOpacity = useTransform(tabOpacity, (value) => 1 - value);
   const upperRailOpacity = useTransform(() => {
     const travel = Math.hypot(screenX.get(), screenY.get());
@@ -339,28 +343,39 @@ export const HolderFrontView = ({
     () =>
       `translate(${screenX.get()}px, ${screenY.get() + screenRelease.get() * screenReleaseOffset}px)`
   );
-  const shadowOpacity = useTransform(
-    () =>
-      0.2 *
-      Math.max(
-        screenRelease.get(),
-        Math.min(1, Math.hypot(screenX.get(), screenY.get()) / 32)
-      )
+  const shadowTarget = useTransform(() => {
+    const lift = Math.max(
+      0,
+      (screenRelease.get() - retainingTabReleaseThreshold) /
+        (1 - retainingTabReleaseThreshold)
+    );
+    const travel = Math.min(1, Math.hypot(screenX.get(), screenY.get()) / 80);
+    return 0.2 * Math.max(lift, travel) ** 2;
+  });
+  const shadowOpacity = useSpring(shadowTarget, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
+  const contactShadowOpacity = useTransform(
+    shadowOpacity,
+    (value) => value * 0.4
   );
 
-  useMotionValueEvent(screenRelease, "change", (progress) => {
-    const next = progress > 0.05;
-    if (next !== screenOverLip) {
-      setScreenOverLip(next);
-    }
+  useMotionValueEvent(screenAngle, "change", (angle) => {
+    rotatingScreen.current?.setAttribute("transform", getScreenRotation(angle));
   });
 
   const lowerLip = (
     <g key="lower-lip" transform={frontView.camera}>
-      <use href={`#${photo}`} clipPath={`url(#${lowerRailClip})`} />
-      <motion.g style={{ opacity: restingTabOpacity }}>
-        <use href={`#${photo}`} clipPath={`url(#${frontTabClip})`} />
-      </motion.g>
+      {!screenReleased && (
+        <>
+          <use href={`#${retainers}`} clipPath={`url(#${lowerRailClip})`} />
+          <motion.g style={{ opacity: restingTabOpacity }}>
+            <use href={`#${retainers}`} clipPath={`url(#${frontTabClip})`} />
+          </motion.g>
+        </>
+      )}
       <motion.g style={{ opacity: tabOpacity }}>
         <BentTab photoId={photo} tab={frontTab} progress={tabProgress} />
       </motion.g>
@@ -387,8 +402,19 @@ export const HolderFrontView = ({
         <clipPath id={frontTabClip}>
           <path d={frontTab.outline} />
         </clipPath>
+        <mask
+          id={frontTabMatMask}
+          maskUnits="userSpaceOnUse"
+          style={{ maskType: "alpha" }}
+          {...frontTabMatBounds}
+        >
+          <image href={frontTabBase.src} width={photoSize} height={photoSize} />
+        </mask>
         <filter id={frontScreenShadow}>
-          <feGaussianBlur stdDeviation={6} />
+          <feGaussianBlur stdDeviation={9} />
+        </filter>
+        <filter id={frontScreenContactShadow}>
+          <feGaussianBlur stdDeviation={3} />
         </filter>
         <image
           id={photo}
@@ -397,29 +423,13 @@ export const HolderFrontView = ({
           height={photoSize}
         />
         <image
-          id={emptyPhoto}
-          href={frontEmptyPhoto.src}
-          width={photoSize}
-          height={photoSize}
+          id={retainers}
+          href={frontRetainerPhoto.src}
+          x={374}
+          y={461}
+          width={frontRetainerPhoto.width}
+          height={frontRetainerPhoto.height}
         />
-        <filter
-          id={frontMatKey}
-          filterUnits="userSpaceOnUse"
-          colorInterpolationFilters="sRGB"
-          {...frontMatBounds}
-        >
-          {/* ABOUTME: Key out the green mat and pale grid while keeping the warmer plastic. */}
-          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -31.875 31.875 0 0 2" />
-          <feComposite in2="SourceAlpha" operator="in" />
-        </filter>
-        <mask
-          id={frontMatMask}
-          maskUnits="userSpaceOnUse"
-          style={{ maskType: "alpha" }}
-          {...frontMatBounds}
-        >
-          <use href={`#${emptyPhoto}`} filter={`url(#${frontMatKey})`} />
-        </mask>
         <image
           id={screenTexture}
           href={screenPhoto.src}
@@ -430,38 +440,46 @@ export const HolderFrontView = ({
       <g clipPath={`url(#${frame})`}>
         <g transform={frontView.camera}>
           <use href={`#${photo}`} />
-          <use href={`#${emptyPhoto}`} />
-          <g mask={`url(#${frontMatMask})`}>
-            <use href={`#${photo}`} transform={frontMatPlacement} />
-          </g>
-          <motion.image
-            href={frontTabBase.src}
-            width={photoSize}
-            height={photoSize}
+          <motion.g
+            mask={`url(#${frontTabMatMask})`}
             style={{ opacity: tabOpacity }}
-          />
+          >
+            <use href={`#${photo}`} transform={frontTabMatPlacement} />
+          </motion.g>
         </g>
-        {screenOverLip && lowerLip}
+        {screenReleased && lowerLip}
         <motion.g style={{ transform: screenPosition }}>
-          <g transform={frontView.camera}>
-            <motion.path
-              d={frontScreenPath}
-              transform="translate(0 6)"
-              fill="none"
-              stroke="#142319"
-              strokeWidth={8}
-              filter={`url(#${frontScreenShadow})`}
-              style={{ opacity: shadowOpacity }}
-            />
-            <ScreenAssembly />
+          <g
+            ref={rotatingScreen}
+            transform={getScreenRotation(screenAngle.get())}
+          >
+            <g transform={frontView.camera}>
+              <motion.path
+                d={frontScreenPath}
+                transform="translate(7 12)"
+                fill="#142319"
+                filter={`url(#${frontScreenShadow})`}
+                style={{ opacity: shadowOpacity }}
+              />
+              <motion.path
+                d={frontScreenPath}
+                transform="translate(1 3)"
+                fill="none"
+                stroke="#142319"
+                strokeWidth={4}
+                style={{ opacity: contactShadowOpacity }}
+                filter={`url(#${frontScreenContactShadow})`}
+              />
+              <ScreenAssembly />
+            </g>
           </g>
         </motion.g>
         <motion.g style={{ opacity: upperRailOpacity }}>
           <g transform={frontView.camera}>
-            <use href={`#${photo}`} clipPath={`url(#${upperRailClip})`} />
+            <use href={`#${retainers}`} clipPath={`url(#${upperRailClip})`} />
           </g>
         </motion.g>
-        {!screenOverLip && lowerLip}
+        {!screenReleased && lowerLip}
       </g>
     </svg>
   );

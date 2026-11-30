@@ -75,12 +75,28 @@
 
 .tabHandle {
   cursor: ns-resize;
-  top: 72%;
-  left: 51%;
+  /* ABOUTME: The handle and ripple share the center of the photographed tab opening. */
+  top: 71.55%;
+  left: 50.8%;
   width: max(44px, 31%);
   height: 44px;
   transform: translate(-50%, -50%);
   border-radius: 8px;
+}
+
+.tabRipple {
+  position: absolute;
+  inset: 0;
+  width: 12px;
+  height: 12px;
+  margin: auto;
+  border: 1px solid #527962;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.tabHandle:active .tabRipple {
+  visibility: hidden;
 }
 
 .screenHandle {
@@ -100,4 +116,22 @@
 .screenHandle:focus-visible {
   outline: 2px solid var(--color-blue-500);
   outline-offset: 2px;
+}
+
+@media (width < 40rem) {
+  .artifact {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "strip"
+      "rear"
+      "front";
+  }
+
+  .stripLabel {
+    margin-bottom: max(10px, 4.5%);
+  }
+
+  .frontPhoto {
+    margin-block-start: 16px;
+  }
 }

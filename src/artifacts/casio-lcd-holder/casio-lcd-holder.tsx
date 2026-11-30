@@ -16,6 +16,7 @@ import {
   holderViewWidth,
   HolderFrontView,
   HolderRearView,
+  retainingTabReleaseThreshold,
 } from "@/artifacts/casio-lcd-holder/holder-views";
 import styles from "@/artifacts/casio-lcd-holder/styles.module.css";
 
@@ -23,7 +24,7 @@ const screenBounds = getScreenBounds(1);
 const seatedBounds = getScreenBounds(0);
 const screenReleaseDistance = screenBounds.y - seatedBounds.y;
 const screenInset = 28;
-const releaseThreshold = 0.64;
+const screenTiltLimit = 7;
 const limits = {
   left: screenInset - screenBounds.x,
   right: holderViewWidth - screenInset - screenBounds.x - screenBounds.width,
@@ -36,7 +37,25 @@ const settleTransition = {
   ease: [0.33, 1, 0.68, 1] as const,
 };
 const tabTransition = { ...settleTransition, duration: 0.14 };
-const screenReleaseTransition = { ...settleTransition, duration: 0.16 };
+const tabReturnTransition = {
+  type: "spring",
+  duration: 0.32,
+  bounce: 0.58,
+} as const;
+const tabRippleAnimation = {
+  initial: { opacity: 0, transform: "scale(1)" },
+  animate: {
+    opacity: [0, 0.96, 0.68, 0],
+    transform: ["scale(1)", "scale(1.3)", "scale(1.9)", "scale(2.45)"],
+  },
+  transition: {
+    ...settleTransition,
+    duration: 0.9,
+    times: [0, 0.18, 0.48, 1],
+    repeat: Infinity,
+    repeatDelay: 1.4,
+  },
+};
 
 const screenSteps = {
   ArrowDown: { x: 0, y: 40 },
@@ -58,11 +77,26 @@ type Gesture = {
       dragDistance: number;
       startedReleased: boolean;
     }
-  | { control: "screen"; offset: Point; scale: Point }
+  | {
+      control: "screen";
+      offset: Point;
+      scale: Point;
+      grip: Point;
+      angle: number;
+    }
 );
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
+
+const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+
+const rotatePoint = ({ x, y }: Point, angle: number) => {
+  const radians = toRadians(angle);
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+  return { x: x * cos - y * sin, y: x * sin + y * cos };
+};
 
 const CasioLcdHolder = () => {
   const [released, setReleased] = useState(false);
@@ -70,71 +104,103 @@ const CasioLcdHolder = () => {
   const releasedRef = useRef(false);
   const rearFrame = useRef<HTMLDivElement>(null);
   const frontFrame = useRef<HTMLDivElement>(null);
+  const tabButton = useRef<HTMLButtonElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const draggedControl = useRef<Control | null>(null);
   const tabProgress = useMotionValue(0);
-  const screenRelease = useMotionValue(0);
+  const detachedLift = useMotionValue<number | null>(null);
+  const screenRelease = useTransform(() => {
+    const clipLift = clamp(tabProgress.get(), 0, 1);
+    return detachedLift.get() ?? clipLift;
+  });
   const screenX = useMotionValue(0);
   const screenY = useMotionValue(0);
+  const screenAngle = useMotionValue(0);
   const reducedMotion = useReducedMotion();
   const screenTransform = useTransform(() => {
     const x = (100 * screenX.get()) / screenBounds.width;
     const lift = screenRelease.get() * screenReleaseDistance;
     const y = (100 * (screenY.get() + lift)) / screenBounds.height;
-    return `translate(${x}%, ${y}%)`;
+    return `translate(${x}%, ${y}%) rotate(${screenAngle.get()}deg)`;
   });
 
-  const placeScreen = ({ x, y }: Point, animated = false) => {
-    const nextX = clamp(x, limits.left, limits.right);
-    const nextY = clamp(y, limits.top, limits.bottom);
+  const placeScreen = ({ x, y }: Point, animated = false, angle = 0) => {
+    const radians = toRadians(angle);
+    const cos = Math.abs(Math.cos(radians));
+    const sin = Math.abs(Math.sin(radians));
+    const extraX =
+      (screenBounds.width * (cos - 1) + screenBounds.height * sin) / 2;
+    const extraY =
+      (screenBounds.height * (cos - 1) + screenBounds.width * sin) / 2;
+    const liftAdjustment = (1 - screenRelease.get()) * screenReleaseDistance;
+    const nextX = clamp(x, limits.left + extraX, limits.right - extraX);
+    const nextY = clamp(
+      y,
+      limits.top + liftAdjustment + extraY,
+      limits.bottom + liftAdjustment - extraY
+    );
     screenX.stop();
     screenY.stop();
+    screenAngle.stop();
     if (animated && !reducedMotion) {
       animate(screenX, nextX, settleTransition);
       animate(screenY, nextY, settleTransition);
+      animate(screenAngle, angle, settleTransition);
     } else {
       screenX.set(nextX);
       screenY.set(nextY);
+      screenAngle.set(angle);
     }
   };
 
-  const releaseScreen = (next: boolean, immediate = false) => {
-    if (next === releasedRef.current) {
-      return;
-    }
-
+  const setScreenReleased = (next: boolean) => {
     releasedRef.current = next;
     setReleased(next);
-    screenRelease.stop();
-    const progress = next ? 1 : 0;
-    if (immediate || reducedMotion) {
-      screenRelease.set(progress);
+  };
+
+  const returnTabs = (animated: boolean) => {
+    tabProgress.stop();
+    if (animated && !reducedMotion) {
+      animate(tabProgress, 0, tabReturnTransition);
     } else {
-      animate(screenRelease, progress, screenReleaseTransition);
+      tabProgress.set(0);
     }
+  };
+
+  const markScreenMoved = (animated: boolean) => {
+    if (detachedLift.get() === null) {
+      // ABOUTME: Freeze the LCD at its current height before the plastic rebounds.
+      detachedLift.set(clamp(tabProgress.get(), 0, 1));
+      returnTabs(animated);
+    }
+  };
+
+  const seatScreen = (animated: boolean) => {
+    detachedLift.set(null);
+    placeScreen({ x: 0, y: 0 }, animated);
+    setScreenReleased(false);
+    returnTabs(animated);
   };
 
   const settleTab = (next: boolean, immediate = false) => {
-    tabProgress.stop();
-    if (!next) {
-      placeScreen({ x: 0, y: 0 });
-      releaseScreen(false, true);
+    if (next && detachedLift.get() !== null) {
+      returnTabs(!immediate);
+      return;
     }
 
-    const progress = next ? 1 : 0;
+    if (!next) {
+      seatScreen(!immediate);
+      return;
+    }
+
+    tabProgress.stop();
     if (immediate || reducedMotion) {
-      tabProgress.set(progress);
-      if (next) {
-        releaseScreen(true, true);
-      }
+      tabProgress.set(1);
+      setScreenReleased(true);
     } else {
-      animate(tabProgress, progress, {
+      animate(tabProgress, 1, {
         ...tabTransition,
-        onComplete: () => {
-          if (next) {
-            releaseScreen(true);
-          }
-        },
+        onComplete: () => setScreenReleased(true),
       });
     }
   };
@@ -172,11 +238,24 @@ const CasioLcdHolder = () => {
     } else {
       screenX.stop();
       screenY.stop();
+      screenAngle.stop();
+      const handle = event.currentTarget.getBoundingClientRect();
+      const scale = {
+        x: holderViewWidth / width,
+        y: holderViewHeight / height,
+      };
+      const angle = screenAngle.get();
+      const grip = {
+        x: (start.x - handle.left - handle.width / 2) * scale.x,
+        y: (start.y - handle.top - handle.height / 2) * scale.y,
+      };
       gesture.current = {
         ...base,
         control,
         offset: { x: screenX.get(), y: screenY.get() },
-        scale: { x: holderViewWidth / width, y: holderViewHeight / height },
+        scale,
+        grip: rotatePoint(grip, -angle),
+        angle,
       };
       setScreenDragging(true);
     }
@@ -200,55 +279,59 @@ const CasioLcdHolder = () => {
       const openedDuringDrag = !active.startedReleased && releasedRef.current;
       const progress = clamp(
         active.startProgress + y / active.dragDistance,
-        openedDuringDrag ? releaseThreshold : 0,
+        openedDuringDrag ? retainingTabReleaseThreshold : 0,
         1
       );
       tabProgress.set(progress);
-      if (!active.startedReleased && progress >= releaseThreshold) {
-        releaseScreen(true);
+      if (!releasedRef.current && progress >= retainingTabReleaseThreshold) {
+        setScreenReleased(true);
       }
     } else {
-      placeScreen({
-        x: active.offset.x + x * active.scale.x,
-        y: active.offset.y + y * active.scale.y,
-      });
+      const dx = x * active.scale.x;
+      const dy = y * active.scale.y;
+      const gripSide = clamp((2 * active.grip.x) / screenBounds.width, -1, 1);
+      const tilt = reducedMotion ? 0 : -gripSide * screenTiltLimit;
+      const angle =
+        active.angle +
+        (tilt - active.angle) * Math.min(1, Math.hypot(dx, dy) / 120);
+      const startGrip = rotatePoint(active.grip, active.angle);
+      const currentGrip = rotatePoint(active.grip, angle);
+      // ABOUTME: Offset the rotation so the point being held stays under the pointer.
+      placeScreen(
+        {
+          x: active.offset.x + dx + startGrip.x - currentGrip.x,
+          y: active.offset.y + dy + startGrip.y - currentGrip.y,
+        },
+        false,
+        angle
+      );
+      markScreenMoved(true);
     }
   };
 
-  const endDrag = (event: PointerEvent<HTMLButtonElement>) => {
+  const finishDrag = (event: PointerEvent<HTMLButtonElement>) => {
     const active = gesture.current;
     if (!active || active.pointerId !== event.pointerId) {
       return;
     }
 
+    const canceled = event.type !== "pointerup";
     gesture.current = null;
-    if (active.moved) {
+    if (active.moved || canceled) {
       draggedControl.current = active.control;
     }
     if (active.control === "tab") {
       const isReleased = releasedRef.current;
       const next =
-        active.moved && active.startedReleased
-          ? tabProgress.get() >= releaseThreshold
+        !canceled &&
+        active.moved &&
+        active.startedReleased &&
+        detachedLift.get() === null
+          ? tabProgress.get() >= retainingTabReleaseThreshold
           : isReleased;
       settleTab(next, isReleased && !next);
     } else {
-      setScreenDragging(false);
-    }
-  };
-
-  const cancelDrag = (event: PointerEvent<HTMLButtonElement>) => {
-    const active = gesture.current;
-    if (!active || active.pointerId !== event.pointerId) {
-      return;
-    }
-
-    draggedControl.current = active.control;
-    gesture.current = null;
-    if (active.control === "tab") {
-      settleTab(releasedRef.current);
-    } else {
-      placeScreen(active.offset);
+      // ABOUTME: Dropping or losing pointer capture keeps the last rendered LCD pose.
       setScreenDragging(false);
     }
   };
@@ -265,9 +348,14 @@ const CasioLcdHolder = () => {
     if (control === "tab") {
       const isReleased = releasedRef.current;
       settleTab(!isReleased, keyboard || isReleased);
-    } else {
-      const atOrigin = screenX.get() === 0 && screenY.get() === 0;
-      placeScreen({ x: 0, y: atOrigin ? limits.bottom : 0 }, !keyboard);
+    } else if (keyboard) {
+      if (detachedLift.get() !== null) {
+        seatScreen(false);
+        tabButton.current?.focus({ preventScroll: true });
+      } else {
+        placeScreen({ x: 0, y: limits.bottom });
+        markScreenMoved(false);
+      }
     }
   };
 
@@ -278,7 +366,12 @@ const CasioLcdHolder = () => {
     }
 
     event.preventDefault();
-    placeScreen({ x: screenX.get() + step.x, y: screenY.get() + step.y });
+    const x = screenX.get();
+    const y = screenY.get();
+    placeScreen({ x: x + step.x, y: y + step.y }, false, screenAngle.get());
+    if (screenX.get() !== x || screenY.get() !== y) {
+      markScreenMoved(false);
+    }
   };
 
   return (
@@ -291,6 +384,7 @@ const CasioLcdHolder = () => {
           <circle cx="114" cy="62" r="2.8" />
         </svg>
         <button
+          ref={tabButton}
           type="button"
           className={styles.tabHandle}
           aria-label={
@@ -298,18 +392,34 @@ const CasioLcdHolder = () => {
           }
           onPointerDown={(event) => beginDrag(event, "tab")}
           onPointerMove={moveDrag}
-          onPointerUp={endDrag}
-          onPointerCancel={cancelDrag}
-          onLostPointerCapture={cancelDrag}
+          onPointerUp={finishDrag}
+          onPointerCancel={finishDrag}
+          onLostPointerCapture={finishDrag}
           onClick={(event) => activate(event, "tab")}
-        />
+        >
+          {!released && (
+            <motion.span
+              aria-hidden="true"
+              className={styles.tabRipple}
+              {...(reducedMotion
+                ? {
+                    initial: false,
+                    animate: { opacity: 0.86, transform: "scale(1.65)" },
+                    transition: { duration: 0 },
+                  }
+                : tabRippleAnimation)}
+            />
+          )}
+        </button>
       </div>
       <div ref={frontFrame} className={styles.frontPhoto}>
         <HolderFrontView
           tabProgress={tabProgress}
           screenRelease={screenRelease}
+          screenReleased={released}
           screenX={screenX}
           screenY={screenY}
+          screenAngle={screenAngle}
           className={styles.view}
         />
         <motion.button
@@ -328,9 +438,9 @@ const CasioLcdHolder = () => {
           }}
           onPointerDown={(event) => beginDrag(event, "screen")}
           onPointerMove={moveDrag}
-          onPointerUp={endDrag}
-          onPointerCancel={cancelDrag}
-          onLostPointerCapture={cancelDrag}
+          onPointerUp={finishDrag}
+          onPointerCancel={finishDrag}
+          onLostPointerCapture={finishDrag}
           onClick={(event) => activate(event, "screen")}
           onKeyDown={moveScreenByKey}
         />

@@ -73,3 +73,26 @@
   outline: 2px solid var(--wire-blue);
   outline-offset: 2px;
 }
+
+@media (width < 40rem) {
+  .stage {
+    max-width: 360px;
+  }
+
+  .label {
+    font-size: 13px;
+  }
+
+  .plug,
+  .plugRipple,
+  .socketRing {
+    r: 8px;
+  }
+}
+
+@media (width < 40rem), (pointer: coarse) {
+  .wireHit {
+    width: 56px;
+    height: 56px;
+  }
+}
