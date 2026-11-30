@@ -1,10 +1,10 @@
 .artifact {
   width: 100%;
-  user-select: none;
 }
 
 .watch {
   position: relative;
+  user-select: none;
 }
 
 .photo {
