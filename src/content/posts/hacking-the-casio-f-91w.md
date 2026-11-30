@@ -66,6 +66,12 @@ The LCD has several layers, and the silver reflector at the back is the one that
 
 The film is stuck down, so use the tip of a craft knife to gently lift one corner. Getting that first corner up took a bit of fiddling on mine. Once it’s loose, grab it with tweezers and slowly peel the film off.
 
+<Artifact
+  name="casio-reflector-peel"
+  title="Peeling the Casio F-91W LCD reflector"
+  aria-describedby="casio-reflector-peel-caption"
+/>
+
 Once you’ve cut out the print, stick a piece of aluminium tape to the back so it reflects light through the picture and makes the digits easier to read. Then lay the print flat in the plastic holder with the picture facing the LCD.
 
 ### Putting it back together
