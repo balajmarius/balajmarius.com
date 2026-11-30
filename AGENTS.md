@@ -19,6 +19,7 @@ Always run `npm run lint` and `npm run format:check` after making changes.
 ```
 src/
 ├── app/          # Next.js App Router pages and layouts
+├── artifacts/    # Self-contained article artifacts and their registry
 ├── components/   # Reusable UI components
 ├── sections/     # Page-level section components
 ├── hooks/        # Custom React hooks
@@ -32,6 +33,16 @@ src/
 ```
 
 ## Code Conventions
+
+### Artifacts
+
+Keep each artifact's implementation, styles, assets, types, helpers, and animations in its own directory under `src/artifacts/`. Shared artifact code also belongs under `src/artifacts/`.
+
+For artifact work, leave shared website code unchanged, including `src/utils/keyframes.ts`, other site utilities, shared UI components, and global styles. Artifacts can reuse existing site UI primitives and theme tokens as-is. Keep any artifact-specific additions inside the artifact's directory.
+
+Register artifacts in `src/artifacts/registry.ts` and embed them in articles with the shared `<Artifact>` component.
+
+Use the same kebab-case prefix derived from the article title for all artifacts in an article. Use it in each artifact's directory name and registry key, for example `ai-engineering-book` and `ai-engineering-kv-cache`.
 
 ### Component Structure
 
@@ -120,7 +131,7 @@ Use `// ABOUTME:` prefix for explanation comments on non-obvious patterns. Do no
 
 ### Animations
 
-Define animation objects in `/src/utils/keyframes.ts` and import them into components. Use `framer-motion` for motion (`motion`, `AnimatePresence`, `useScroll`, `useTransform`, `useSpring`). Preferred easing: `[0.33, 1, 0.68, 1]`.
+Define shared site animation objects in `/src/utils/keyframes.ts`. Define artifact-specific animations alongside the artifact code that uses them. Use `framer-motion` for motion (`motion`, `AnimatePresence`, `useScroll`, `useTransform`, `useSpring`). Prefer easing `[0.33, 1, 0.68, 1]`.
 
 ### i18n
 

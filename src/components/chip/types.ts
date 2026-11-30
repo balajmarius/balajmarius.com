@@ -5,6 +5,7 @@ export const ChipColors = [
   "secondary",
   "info",
   "success",
+  "orange",
 ] as const;
 
 export type ChipVariant = (typeof ChipVariants)[number];

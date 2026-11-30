@@ -9,10 +9,6 @@
 .artifact * {
   box-sizing: border-box;
 }
-.artifact ::selection {
-  background: #c7c9e5;
-  color: #1c1a26;
-}
 .terminal {
   --ink: #dedee8;
   --muted: #aaa5b5;

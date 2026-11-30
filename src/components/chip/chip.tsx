@@ -33,6 +33,7 @@ const chipColorClassNames: ChipColorMapping = {
   primary: "bg-blue-100",
   secondary: "bg-purple-100",
   info: "bg-yellow-100",
+  orange: "bg-orange-100",
 };
 
 const Chip = ({ children, variant = "default", color = "info" }: ChipProps) => {
