@@ -108,4 +108,6 @@ I took the back off again and left the battery in place. I held one tip of my me
 
 ## The finished watch
 
-Sometimes the photo makes it harder to read the time, but I love how the bridge looks behind the digits. The F-91W still looks as good as ever.
+I modded my Casio for fun, and now I get to wear it with the Golden Gate behind the digits. It’s true that the photo sometimes makes it harder to read the time, but the watch looks as good as ever.
+
+The Reddit post that started all this led, ironically, to another post. Putting this one together gave me a chance to experiment with the design of the page. I hid a few Easter eggs in there too. See if you can find them!

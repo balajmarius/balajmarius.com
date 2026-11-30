@@ -24,9 +24,9 @@ const CasioCoverClips = () => (
       return (
         <svg
           key={state}
-          width="244"
-          height="105"
-          viewBox="-70 266 244 105"
+          width="176"
+          height="120"
+          viewBox="0 266 176 120"
           role="img"
           aria-label={`Cross-section of the metal clip, ${state}`}
           fill="none"
@@ -54,15 +54,14 @@ const CasioCoverClips = () => (
           {state === "latched" && (
             <>
               <path
-                d="M28 333L11 350H3"
+                d="M28 333L18 343V374H24"
                 stroke="currentColor"
                 strokeLinecap="round"
                 strokeDasharray="1 4"
               />
               <text
-                x="-5"
-                y="350"
-                textAnchor="end"
+                x="30"
+                y="374"
                 dominantBaseline="central"
                 fill="currentColor"
               >
