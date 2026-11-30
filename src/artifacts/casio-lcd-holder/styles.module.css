@@ -90,8 +90,8 @@
   width: 12px;
   height: 12px;
   margin: auto;
-  border: 1px solid #527962;
   border-radius: 50%;
+  background: rgb(255 255 255 / 55%);
   pointer-events: none;
 }
 

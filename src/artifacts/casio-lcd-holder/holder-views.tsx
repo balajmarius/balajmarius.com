@@ -7,6 +7,7 @@ import {
 } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 
+import frontMatPhoto from "@/artifacts/casio-lcd-holder/lcd-holder-front-mat.webp";
 import frontRetainerPhoto from "@/artifacts/casio-lcd-holder/lcd-holder-front-retainers.webp";
 import frontTabBase from "@/artifacts/casio-lcd-holder/lcd-holder-front-tab-underlay.webp";
 import frontPhoto from "@/artifacts/casio-lcd-holder/lcd-holder-front.webp";
@@ -293,8 +294,10 @@ export const HolderRearView = ({ className, tabProgress }: ViewProps) => {
         <image
           id={photo}
           href={rearPhoto.src}
-          width={photoSize}
-          height={photoSize}
+          x={76}
+          y={123}
+          width={rearPhoto.width}
+          height={rearPhoto.height}
         />
       </defs>
       <g clipPath={`url(#${frame})`}>
@@ -408,7 +411,7 @@ export const HolderFrontView = ({
           style={{ maskType: "alpha" }}
           {...frontTabMatBounds}
         >
-          <image href={frontTabBase.src} width={photoSize} height={photoSize} />
+          <image href={frontTabBase.src} {...frontTabMatBounds} />
         </mask>
         <filter id={frontScreenShadow}>
           <feGaussianBlur stdDeviation={9} />
@@ -419,8 +422,10 @@ export const HolderFrontView = ({
         <image
           id={photo}
           href={frontPhoto.src}
-          width={photoSize}
-          height={photoSize}
+          x={192}
+          y={205}
+          width={frontPhoto.width}
+          height={frontPhoto.height}
         />
         <image
           id={retainers}
@@ -440,6 +445,13 @@ export const HolderFrontView = ({
       <g clipPath={`url(#${frame})`}>
         <g transform={frontView.camera}>
           <use href={`#${photo}`} />
+          <image
+            href={frontMatPhoto.src}
+            x={360}
+            y={450}
+            width={frontMatPhoto.width}
+            height={frontMatPhoto.height}
+          />
           <motion.g
             mask={`url(#${frontTabMatMask})`}
             style={{ opacity: tabOpacity }}
