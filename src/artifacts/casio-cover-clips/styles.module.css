@@ -1,0 +1,41 @@
+.diagram {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  justify-items: center;
+  gap: 16px;
+  color: #6e7394;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.diagram > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram text {
+  cursor: text;
+  user-select: text;
+}
+
+.diagram text::selection {
+  fill: #fff;
+}
+
+.clip {
+  color: #0e63ff;
+}
+
+@media (min-width: 48rem) {
+  .diagram {
+    display: flex;
+    width: 488px;
+    flex: none;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0;
+  }
+}

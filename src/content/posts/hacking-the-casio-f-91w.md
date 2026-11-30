@@ -44,7 +44,7 @@ The circuit board and LCD sit under a metal cover held in place by four clips. Y
   id="casio-cover-clips"
   name="casio-cover-clips"
   title="Casio F-91W metal cover clip"
-  className="mx-auto aspect-3/1 max-w-140"
+  className="min-h-57 md:min-h-27"
   caption="The clip catches under the plastic tab and flexes outward to release."
 />
 
