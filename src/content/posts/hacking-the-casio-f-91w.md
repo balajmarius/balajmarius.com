@@ -23,7 +23,7 @@ I wanted to see how much colour I could keep before the digits got hard to read,
 
 The print had to let light through, so with no printer or transparency film at home, I took the file to my local print shop, a whole sheet of tiny wallpapers cost less than a dollar.
 
-The bridge at `80%` was my favourite because the colours stayed warm and the digits were easy to read. You can try the same opacity in the cropper.
+The bridge at `70%` was my favourite because the colours stayed warm and the digits were easy to read. You can try the same opacity in the cropper.
 
 <Artifact
   id="casio-photo-cropper"
@@ -34,11 +34,13 @@ The bridge at `80%` was my favourite because the colours stayed warm and the dig
 
 ## Opening the watch
 
-I took out the four screws with a [small screwdriver](https://www.amazon.de/s?k=watch+precision+phillips+screwdriver) and lifted off the back. With the case open, I used a [pair of tweezers](https://www.amazon.de/s?k=precision+tweezers) to take the rubber gasket out of its groove, then slipped the tip of a [strap removal tool](https://www.amazon.de/s?k=watch+spring+bar+tool) into the gap beside the module to lift it out. Keep that little gasket somewhere safe and make sure it sits flat in its groove before you screw the back on.
+I took out the four screws with a [small screwdriver](https://www.amazon.de/s?k=watch+precision+phillips+screwdriver) and lifted off the back. With the case open, I used a [pair of tweezers](https://www.amazon.de/s?k=precision+tweezers) to take the rubber gasket out of its groove, then slipped the tip of a [strap removal tool](https://www.amazon.de/s?k=watch+spring+bar+tool) into the gap beside the module to lift it out.
 
-The circuit board and LCD sit under a metal cover that clips onto the plastic holder at four points. When I took the cover and board out, I could see the thin strip of conductive rubber sitting in a slot behind the holder, where it connects the display to the board.
+If you’re doing this yourself, keep that little gasket somewhere safe, it keeps water out, so it needs to sit flat in its groove when you screw the back on.
 
-I pressed down on the little tab to free the LCD, then lifted the screen and slid it out. With the screen facing you, the three small dots on the left show which way it was sitting in the holder. I took out the piece of paper behind it too, to make room for the print.
+The circuit board and LCD sit under a metal cover held in place by four clips. A small flathead screwdriver lets you free them one at a time. The tip fits under the clip, and a slight twist eases it outward past the plastic tab, once the clips were free, I lifted off the cover and took out the board. With both out, you can see a thin strip of conductive rubber in a slot behind the holder. That’s what connects the LCD to the board.
+
+I pressed down on the little tab, lifted and slid the LCD out, then removed the paper behind it to make room for the print. The LCD has three small dots on the left when you look at it from the front (they’ll come in handy later).
 
 <figure id="casio-lcd-holder" className="space-y-2 text-center text-gray-500 text-xs">
   <Artifact
@@ -68,17 +70,17 @@ I cut out the bridge and stuck aluminium tape to the back of the print so it wou
 
 ### Putting it back together
 
-<p className="underline">The three small dots on the left, as seen from the front, helped me put the LCD back the same way it came out.</p>
+<p className="underline">I used those three dots to make sure the LCD went back in the same way it came out.</p>
 
 With the print in place, I slid the top edge of the LCD into the holder, then pulled the tab aside from the back to ease the bottom edge in. Once the screen sat flat, the rubber strip went back into its slot, followed by the board and the metal cover, which clipped back on at all four points.
 
-The module wouldn’t go back into the case on my first try, it turned out the buttons were in the way, and pushing them outward gave the module enough room to slide in. With the gasket back in its groove, I screwed the back on.
+The module wouldn’t go back into the case on my first try, the buttons were in the way, and pushing them outward gave the module enough room to slide in. With the gasket back in its groove, I screwed the back on.
 
 ## The missing segments
 
 When I checked the watch, parts of a few digits were missing. I thought I’d damaged the LCD, so I looked up what to do and found a suggestion to try an AC reset. I didn’t even know you could do that.
 
-I took the back off again and left the battery in place. I touched one tip of my metal tweezers to the contact inside the hole marked `AC` and the other to the upper-right clip on the battery holder. I held them there for about two seconds. The missing segments came back, and the watch reset to its default time.
+I took the back off again and left the battery in place, touched one tip of my metal tweezers to the contact inside the hole marked `AC` and the other to the upper-right clip on the battery holder, held them there for about two seconds. The missing segments came back, and the watch reset to its default time.
 
 <figure id="casio-ac-reset" className="space-y-2 text-center text-gray-500 text-xs">
   <Artifact
