@@ -46,6 +46,18 @@ A metal cover holds the circuit board and LCD in place and clips onto the plasti
 
 Behind the plastic holder there’s a thin strip of conductive rubber. It connects the board to the LCD, so keep it with the other parts.
 
+<figure id="casio-lcd-holder" className="space-y-2 text-center text-gray-500 text-xs">
+  <Artifact
+    name="casio-lcd-holder"
+    title="Rear and front of the Casio F-91W LCD holder"
+    role="group"
+    aria-describedby="casio-lcd-holder-caption"
+  />
+  <figcaption id="casio-lcd-holder-caption">
+    Pull down the rear retaining tab, then move the LCD within the front photo.
+  </figcaption>
+</figure>
+
 At the front, a small plastic tab holds the LCD in place. Press down gently on the tab, then lift the screen and slide it out. The piece of paper behind it can come out too, since that’s where the picture goes.
 
 ### Peeling the reflector
