@@ -26,6 +26,12 @@ The picture needs to be printed on transparency film so light can pass through i
 
 A picture that small barely takes up any room on A4, so I laid out nine columns and 21 rows with gaps for cutting, that gave me room to try different pictures and make copies at `100%`, `90%` and a few other opacities to see how they’d look behind the digits.
 
+<Artifact
+  id="casio-photo-cropper"
+  name="casio-photo-cropper"
+  title="Casio F-91W photo cropper"
+/>
+
 The Golden Gate Bridge at `80%` opacity looked best to me.
 
 ## Opening the watch
