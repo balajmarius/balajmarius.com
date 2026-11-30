@@ -67,6 +67,7 @@ const pinchPosition = (first: Point, second: Point) => ({
 type CropPreviewProps = {
   photoUrl: string;
   placement: PhotoPlacement;
+  mirrored: boolean;
   opacity: number;
   onPlacementChange: Dispatch<SetStateAction<PhotoPlacement>>;
   onOpacityChange: (opacity: number) => void;
@@ -75,6 +76,7 @@ type CropPreviewProps = {
 export const CropPreview = ({
   photoUrl,
   placement,
+  mirrored,
   opacity,
   onPlacementChange,
   onOpacityChange,
@@ -89,6 +91,14 @@ export const CropPreview = ({
     x: placement.x + placement.width * corner[0],
     y: placement.y + placement.height * corner[1],
   }));
+  const photo = {
+    ...placement,
+    href: photoUrl,
+    preserveAspectRatio: "xMidYMid slice",
+    transform: mirrored
+      ? `translate(${2 * placement.x + placement.width} 0) scale(-1 1)`
+      : undefined,
+  };
 
   useEffect(() => {
     const svg = svgRef.current;
@@ -281,20 +291,10 @@ export const CropPreview = ({
         viewBox={viewBox(previewBounds)}
         aria-hidden="true"
       >
-        <image
-          {...placement}
-          href={photoUrl}
-          preserveAspectRatio="none"
-          opacity={opacity * 0.0028}
-        />
+        <image {...photo} opacity={opacity * 0.0028} />
         <svg {...lcdCrop} viewBox={viewBox(lcdCrop)} overflow="hidden">
           <rect {...lcdCrop} fill="#FAFAFA" />
-          <image
-            {...placement}
-            href={photoUrl}
-            preserveAspectRatio="none"
-            opacity={opacity / 100}
-          />
+          <image {...photo} opacity={opacity / 100} />
         </svg>
         <rect {...placement} fill="none" stroke="#0E63FF" />
         {handles.map(({ key, x, y }) => (

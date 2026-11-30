@@ -9,6 +9,8 @@ import { createA4PhotoPdf } from "@/artifacts/casio-photo-cropper/a4-pdf";
 import {
   cropPhotoToJpeg,
   getInitialPhotoPlacement,
+  movePhoto,
+  zoomPhoto,
 } from "@/artifacts/casio-photo-cropper/photo-crop";
 import defaultPhoto from "@/artifacts/casio-photo-cropper/golden-gate-asce.webp";
 import styles from "@/artifacts/casio-photo-cropper/styles.module.css";
@@ -48,12 +50,17 @@ const CasioPhotoCropper = () => {
   const pendingUpload = useRef<string | null>(null);
   const loadedPhoto = useRef<HTMLImageElement | null>(null);
   const [photoUrl, setPhotoUrl] = useState(defaultPhoto.src);
-  const [placement, setPlacement] = useState(() =>
-    getInitialPhotoPlacement(defaultPhoto.width, defaultPhoto.height)
-  );
+  const [placement, setPlacement] = useState(() => {
+    const framing = getInitialPhotoPlacement(
+      (defaultPhoto.height * 9) / 8,
+      defaultPhoto.height
+    );
+    return movePhoto(zoomPhoto(framing, 1.08), 3, -10);
+  });
   const [opacity, setOpacity] = useState(100);
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState("");
+  const mirrored = photoUrl === defaultPhoto.src;
 
   useEffect(
     () => () => {
@@ -113,7 +120,7 @@ const CasioPhotoCropper = () => {
     setError("");
     try {
       const photo = loadedPhoto.current ?? (await loadPhoto(photoUrl));
-      const crop = await cropPhotoToJpeg(photo, placement);
+      const crop = await cropPhotoToJpeg(photo, placement, mirrored);
       const pdf = createA4PhotoPdf(
         crop.jpeg,
         crop.width,
@@ -141,6 +148,7 @@ const CasioPhotoCropper = () => {
         <CropPreview
           photoUrl={photoUrl}
           placement={placement}
+          mirrored={mirrored}
           opacity={opacity}
           onPlacementChange={setPlacement}
           onOpacityChange={setOpacity}

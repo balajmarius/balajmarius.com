@@ -89,7 +89,8 @@ export const zoomPhoto = (
 
 export const cropPhotoToJpeg = async (
   image: HTMLImageElement,
-  placement: PhotoPlacement
+  placement: PhotoPlacement,
+  mirrored: boolean
 ) => {
   const canvas = document.createElement("canvas");
   canvas.width = exportWidth;
@@ -100,24 +101,37 @@ export const cropPhotoToJpeg = async (
     throw new Error("The browser could not create the crop canvas.");
   }
 
-  const scaleX = image.naturalWidth / placement.width;
-  const scaleY = image.naturalHeight / placement.height;
-  const sourceWidth = Math.min(image.naturalWidth, lcdCrop.width * scaleX);
-  const sourceHeight = Math.min(image.naturalHeight, lcdCrop.height * scaleY);
-  const sourceX = clamp(
-    (lcdCrop.x - placement.x) * scaleX,
-    0,
-    image.naturalWidth - sourceWidth
+  // Match the centered slice used by the SVG preview.
+  const scale = Math.min(
+    image.naturalWidth / placement.width,
+    image.naturalHeight / placement.height
   );
-  const sourceY = clamp(
-    (lcdCrop.y - placement.y) * scaleY,
+  const frameWidth = placement.width * scale;
+  const frameHeight = placement.height * scale;
+  const sourceWidth = Math.min(frameWidth, lcdCrop.width * scale);
+  const sourceHeight = Math.min(frameHeight, lcdCrop.height * scale);
+  const cropX = clamp(
+    (lcdCrop.x - placement.x) * scale,
     0,
-    image.naturalHeight - sourceHeight
+    frameWidth - sourceWidth
   );
+  const cropY = clamp(
+    (lcdCrop.y - placement.y) * scale,
+    0,
+    frameHeight - sourceHeight
+  );
+  const sourceX =
+    (image.naturalWidth - frameWidth) / 2 +
+    (mirrored ? frameWidth - sourceWidth - cropX : cropX);
+  const sourceY = (image.naturalHeight - frameHeight) / 2 + cropY;
 
   context.imageSmoothingQuality = "high";
   context.fillStyle = "white";
   context.fillRect(0, 0, exportWidth, exportHeight);
+  if (mirrored) {
+    context.translate(exportWidth, 0);
+    context.scale(-1, 1);
+  }
   context.drawImage(
     image,
     sourceX,
