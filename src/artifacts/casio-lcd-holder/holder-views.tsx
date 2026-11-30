@@ -23,10 +23,17 @@ const frontCameraSine = Math.sin(frontCameraRadians);
 
 const frontView = {
   photo: "casio-lcd-holder-front-photo",
+  emptyPhoto: "casio-lcd-holder-front-empty-photo",
   frame: "casio-lcd-holder-front-frame",
   top: 16,
   camera: `translate(${frontCamera.shiftX} 0) translate(${frontCamera.x} ${frontCamera.y}) rotate(${frontCamera.rotation}) scale(${frontCamera.scale}) translate(${-frontCamera.x} ${-frontCamera.y})`,
 };
+const frontMatMask = "casio-lcd-holder-front-mat-mask";
+const frontMatKey = "casio-lcd-holder-front-mat-key";
+const frontMatBounds = { x: 350, y: 450, width: 570, height: 355 };
+// ABOUTME: Register two rows of mat from below the holder to the grid around the front opening.
+const frontMatPlacement =
+  "matrix(0.99419 -0.00079 -0.00083 0.98491 -35.38 -435.95)";
 const rearView = {
   photo: "casio-lcd-holder-rear-photo",
   frame: "casio-lcd-holder-rear-frame",
@@ -85,9 +92,11 @@ const upperRailOutline =
   "M379 487 L858 466 Q864 470 863 489 L575 503 Q560 503 553 494 L498 495 Q488 496 483 504 L392 513 L384 513 Z";
 const lowerRailOutline =
   "M391 759 L494 758 L535 756 L535 783 L388 786 Z M731 748 L761 746 L870 741 L888 751 L876 765 L731 773 Z";
+const rearLipClip = "casio-lcd-holder-rear-lip";
+const rearLipTop =
+  "Q525 846 533 841 Q539 837 553 837 L752 836 Q764 836 767 845 L772 856";
 const rearTab = {
-  outline:
-    "M477 859 L618 858 Q633 858 640 851 L657 851 Q667 856 677 858 L817 857 L815 872 L715 874 Q684 876 674 890 Q664 902 649 902 Q633 902 619 890 Q606 876 580 875 L478 875 Z M639 875 L663 874 Q658 888 650 888 Q643 887 639 875 Z",
+  outline: `M477 859 L522 859 ${rearLipTop} L817 857 L815 872 L715 874 Q684 876 674 890 Q664 902 649 902 Q633 902 619 890 Q606 876 580 875 L478 875 Z M639 875 L663 874 Q658 888 650 888 Q643 887 639 875 Z`,
   left: 477,
   right: 817,
   bend: 18,
@@ -265,6 +274,9 @@ export const HolderRearView = ({ className, tabProgress }: ViewProps) => {
     >
       <defs>
         <PhotoClip id={frame} top={rearView.top} />
+        <clipPath id={rearLipClip}>
+          <path d={`M522 859 ${rearLipTop} L772 861 L522 861 Z`} />
+        </clipPath>
         <image
           id={photo}
           href={rearPhoto.src}
@@ -276,6 +288,19 @@ export const HolderRearView = ({ className, tabProgress }: ViewProps) => {
         <g transform={rearView.camera}>
           <use href={`#${photo}`} />
           <motion.g style={{ opacity: tabOpacity }}>
+            <g clipPath={`url(#${rearLipClip})`}>
+              <svg
+                x={522}
+                y={836}
+                width={250}
+                height={25}
+                viewBox="486 836 35 25"
+                preserveAspectRatio="none"
+                overflow="hidden"
+              >
+                <use href={`#${photo}`} />
+              </svg>
+            </g>
             <image
               href={rearTabBase.src}
               x={470}
@@ -302,7 +327,7 @@ export const HolderFrontView = ({
   screenX: MotionValue<number>;
   screenY: MotionValue<number>;
 }) => {
-  const { photo, frame } = frontView;
+  const { photo, emptyPhoto, frame } = frontView;
   const [screenOverLip, setScreenOverLip] = useState(false);
   const tabOpacity = useTransform(tabProgress, [0, 0.08], [0, 1]);
   const restingTabOpacity = useTransform(tabOpacity, (value) => 1 - value);
@@ -372,6 +397,30 @@ export const HolderFrontView = ({
           height={photoSize}
         />
         <image
+          id={emptyPhoto}
+          href={frontEmptyPhoto.src}
+          width={photoSize}
+          height={photoSize}
+        />
+        <filter
+          id={frontMatKey}
+          filterUnits="userSpaceOnUse"
+          colorInterpolationFilters="sRGB"
+          {...frontMatBounds}
+        >
+          {/* ABOUTME: Key out the green mat and pale grid while keeping the warmer plastic. */}
+          <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -31.875 31.875 0 0 2" />
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+        <mask
+          id={frontMatMask}
+          maskUnits="userSpaceOnUse"
+          style={{ maskType: "alpha" }}
+          {...frontMatBounds}
+        >
+          <use href={`#${emptyPhoto}`} filter={`url(#${frontMatKey})`} />
+        </mask>
+        <image
           id={screenTexture}
           href={screenPhoto.src}
           width={screenPhoto.width}
@@ -381,11 +430,10 @@ export const HolderFrontView = ({
       <g clipPath={`url(#${frame})`}>
         <g transform={frontView.camera}>
           <use href={`#${photo}`} />
-          <image
-            href={frontEmptyPhoto.src}
-            width={photoSize}
-            height={photoSize}
-          />
+          <use href={`#${emptyPhoto}`} />
+          <g mask={`url(#${frontMatMask})`}>
+            <use href={`#${photo}`} transform={frontMatPlacement} />
+          </g>
           <motion.image
             href={frontTabBase.src}
             width={photoSize}
