@@ -9,6 +9,7 @@ I came across an _F-91W_ with its own wallpaper in a Reddit thread about watches
 <Artifact
   name="casio-watch-photo"
   title="Finished Casio F-91W"
+  className="min-h-61 sm:min-h-82 md:min-h-86"
   aria-describedby="casio-watch-photo-caption"
 />
 
@@ -30,6 +31,7 @@ A picture that small barely takes up any room on A4, so I laid out nine columns 
   id="casio-photo-cropper"
   name="casio-photo-cropper"
   title="Casio F-91W photo cropper"
+  className="min-h-98 sm:min-h-104 md:min-h-110"
 />
 
 The Golden Gate Bridge at `80%` opacity looked best to me.
@@ -50,6 +52,7 @@ Behind the plastic holder there’s a thin strip of conductive rubber. It connec
   <Artifact
     name="casio-lcd-holder"
     title="Rear and front of the Casio F-91W LCD holder"
+    className="min-h-138 sm:min-h-51 md:min-h-54"
     role="group"
     aria-describedby="casio-lcd-holder-caption"
   />
@@ -69,6 +72,7 @@ The film is stuck down, so use the tip of a craft knife to gently lift one corne
 <Artifact
   name="casio-reflector-peel"
   title="Peeling the Casio F-91W LCD reflector"
+  className="min-h-72 sm:min-h-77 md:min-h-51"
   aria-describedby="casio-reflector-peel-caption"
 />
 
@@ -92,6 +96,7 @@ If some segments are missing from the digits after you put the watch back togeth
   <Artifact
     name="casio-ac-reset"
     title="Casio F-91W AC reset"
+    className="min-h-62 sm:min-h-53 md:min-h-56"
     role="group"
     aria-describedby="casio-ac-reset-caption"
   />
