@@ -1,7 +1,15 @@
-import { useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type {
+  Dispatch,
+  KeyboardEvent,
+  PointerEvent,
+  SetStateAction,
+} from "react";
 
-import type { PhotoPlacement } from "@/artifacts/casio-photo-cropper/photo-crop";
+import type {
+  PhotoPlacement,
+  Point,
+} from "@/artifacts/casio-photo-cropper/photo-crop";
 
 import { LcdOverlay } from "@/artifacts/casio-photo-cropper/lcd-overlay";
 import {
@@ -29,20 +37,38 @@ const arrowMovement = {
   ArrowDown: [0, 8],
 } as const;
 
-type Point = { x: number; y: number };
 type Corner = (typeof corners)[number];
 type PhotoGesture = {
-  pointerId: number;
-  startingPoint: Point;
-  placement: PhotoPlacement;
+  pointerType: string;
+  origin: Point;
+  startingPlacement: PhotoPlacement;
+  currentPlacement: PhotoPlacement;
   anchor?: Point;
+  distance?: number;
 };
+type SafariGestureEvent = MouseEvent & { scale: number };
+
+const positionInPreview = (
+  svg: SVGSVGElement,
+  { clientX, clientY }: { clientX: number; clientY: number }
+) => {
+  const transform = svg.getScreenCTM();
+  return (
+    transform &&
+    new DOMPoint(clientX, clientY).matrixTransform(transform.inverse())
+  );
+};
+
+const pinchPosition = (first: Point, second: Point) => ({
+  origin: { x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 },
+  distance: Math.hypot(first.x - second.x, first.y - second.y),
+});
 
 type CropPreviewProps = {
   photoUrl: string;
   placement: PhotoPlacement;
   opacity: number;
-  onPlacementChange: (placement: PhotoPlacement) => void;
+  onPlacementChange: Dispatch<SetStateAction<PhotoPlacement>>;
   onOpacityChange: (opacity: number) => void;
 };
 
@@ -54,6 +80,7 @@ export const CropPreview = ({
   onOpacityChange,
 }: CropPreviewProps) => {
   const svgRef = useRef<SVGSVGElement>(null);
+  const pointers = useRef(new Map<number, Point>());
   const gesture = useRef<PhotoGesture | null>(null);
   const [pointerFocused, setPointerFocused] = useState(false);
   const handles = corners.map((corner) => ({
@@ -63,23 +90,83 @@ export const CropPreview = ({
     y: placement.y + placement.height * corner[1],
   }));
 
-  const positionInPreview = (event: PointerEvent<SVGElement>) => {
-    const transform = svgRef.current?.getScreenCTM();
-    return (
-      transform &&
-      new DOMPoint(event.clientX, event.clientY).matrixTransform(
-        transform.inverse()
-      )
-    );
-  };
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) {
+      return;
+    }
+
+    let safariScale: number | undefined;
+    const zoomAtPointer = (event: MouseEvent, factor: number) => {
+      const origin = positionInPreview(svg, event);
+      if (origin) {
+        onPlacementChange((current) => zoomPhoto(current, factor, origin));
+      }
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (!event.ctrlKey || gesture.current || safariScale !== undefined) {
+        return;
+      }
+
+      event.preventDefault();
+      zoomAtPointer(event, Math.exp(-event.deltaY * 0.01));
+    };
+
+    const handleSafariStart = (event: Event) => {
+      event.preventDefault();
+      safariScale = gesture.current ? undefined : 1;
+    };
+
+    const handleSafariChange = (event: Event) => {
+      event.preventDefault();
+      const pinch = event as SafariGestureEvent;
+      if (safariScale === undefined || gesture.current || !(pinch.scale > 0)) {
+        return;
+      }
+
+      zoomAtPointer(pinch, pinch.scale / safariScale);
+      safariScale = pinch.scale;
+    };
+
+    const handleSafariEnd = (event: Event) => {
+      event.preventDefault();
+      safariScale = undefined;
+    };
+
+    svg.addEventListener("wheel", handleWheel, { passive: false });
+    svg.addEventListener("gesturestart", handleSafariStart);
+    svg.addEventListener("gesturechange", handleSafariChange);
+    svg.addEventListener("gestureend", handleSafariEnd);
+    return () => {
+      svg.removeEventListener("wheel", handleWheel);
+      svg.removeEventListener("gesturestart", handleSafariStart);
+      svg.removeEventListener("gesturechange", handleSafariChange);
+      svg.removeEventListener("gestureend", handleSafariEnd);
+    };
+  }, [onPlacementChange]);
 
   const startGesture = (
     event: PointerEvent<SVGRectElement>,
     corner?: Corner
   ) => {
-    const startingPoint = positionInPreview(event);
     const svg = svgRef.current;
-    if (!svg || !startingPoint || event.button !== 0 || gesture.current) {
+    if (!svg || event.button !== 0) {
+      return;
+    }
+
+    const active = gesture.current;
+    if (
+      active &&
+      (pointers.current.size === 2 ||
+        active.pointerType !== "touch" ||
+        event.pointerType !== "touch")
+    ) {
+      return;
+    }
+
+    const point = positionInPreview(svg, event);
+    if (!point) {
       return;
     }
 
@@ -88,11 +175,16 @@ export const CropPreview = ({
       y: placement.y + (1 - corner[1]) * placement.height,
     };
 
+    pointers.current.set(event.pointerId, point);
+    const [first, second] = pointers.current.values();
+    const currentPlacement = active?.currentPlacement ?? placement;
     gesture.current = {
-      pointerId: event.pointerId,
-      startingPoint,
-      placement,
-      anchor,
+      pointerType: event.pointerType,
+      startingPlacement: currentPlacement,
+      currentPlacement,
+      ...(first && second
+        ? pinchPosition(first, second)
+        : { origin: point, anchor }),
     };
     event.preventDefault();
     setPointerFocused(true);
@@ -102,30 +194,68 @@ export const CropPreview = ({
 
   const moveGesture = (event: PointerEvent<SVGSVGElement>) => {
     const active = gesture.current;
-    const point = positionInPreview(event);
-    if (!active || active.pointerId !== event.pointerId || !point) {
+    if (!active || !pointers.current.has(event.pointerId)) {
       return;
     }
 
-    const dx = point.x - active.startingPoint.x;
-    const dy = point.y - active.startingPoint.y;
-    if (!active.anchor) {
-      onPlacementChange(movePhoto(active.placement, dx, dy));
+    const point = positionInPreview(event.currentTarget, event);
+    if (!point) {
       return;
     }
 
-    const x = active.startingPoint.x - active.anchor.x;
-    const y = active.startingPoint.y - active.anchor.y;
-    const scale = 1 + (dx * x + dy * y) / (x * x + y * y);
-    onPlacementChange(
-      zoomPhoto(active.placement, scale, active.anchor.x, active.anchor.y)
-    );
+    pointers.current.set(event.pointerId, point);
+    const [first, second] = pointers.current.values();
+    if (first && second && active.distance !== undefined) {
+      const { origin, distance } = pinchPosition(first, second);
+      if (active.distance === 0) {
+        active.origin = origin;
+        active.distance = distance;
+        return;
+      }
+
+      active.currentPlacement = zoomPhoto(
+        active.startingPlacement,
+        distance / active.distance,
+        active.origin,
+        origin
+      );
+      onPlacementChange(active.currentPlacement);
+      return;
+    }
+
+    const dx = point.x - active.origin.x;
+    const dy = point.y - active.origin.y;
+    if (active.anchor) {
+      const x = active.origin.x - active.anchor.x;
+      const y = active.origin.y - active.anchor.y;
+      const scale = 1 + (dx * x + dy * y) / (x * x + y * y);
+      active.currentPlacement = zoomPhoto(
+        active.startingPlacement,
+        scale,
+        active.anchor
+      );
+    } else {
+      active.currentPlacement = movePhoto(active.startingPlacement, dx, dy);
+    }
+    onPlacementChange(active.currentPlacement);
   };
 
   const stopGesture = (event: PointerEvent<SVGSVGElement>) => {
-    if (gesture.current?.pointerId === event.pointerId) {
-      gesture.current = null;
+    if (!pointers.current.delete(event.pointerId)) {
+      return;
     }
+
+    const active = gesture.current;
+    const [remaining] = pointers.current.values();
+    gesture.current =
+      active && remaining
+        ? {
+            pointerType: active.pointerType,
+            origin: remaining,
+            startingPlacement: active.currentPlacement,
+            currentPlacement: active.currentPlacement,
+          }
+        : null;
   };
 
   const moveWithKeyboard = (event: KeyboardEvent<SVGSVGElement>) => {

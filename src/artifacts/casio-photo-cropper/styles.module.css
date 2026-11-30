@@ -34,10 +34,13 @@
 }
 
 .photoLayer {
-  /* ABOUTME: The image can extend behind prose without falling below the page background. */
   position: absolute;
   inset: 0;
   z-index: -1;
+}
+
+.cropScene {
+  touch-action: none;
 }
 
 .photoHit {

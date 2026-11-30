@@ -9,6 +9,8 @@ export type PhotoPlacement = {
   height: number;
 };
 
+export type Point = { x: number; y: number };
+
 const cropCenterX = lcdCrop.x + lcdCrop.width / 2;
 const cropCenterY = lcdCrop.y + lcdCrop.height / 2;
 const maxZoom = 8;
@@ -67,16 +69,16 @@ export const getInitialPhotoPlacement = (
 export const zoomPhoto = (
   placement: PhotoPlacement,
   factor: number,
-  originX = cropCenterX,
-  originY = cropCenterY
+  origin = { x: cropCenterX, y: cropCenterY },
+  target = origin
 ): PhotoPlacement => {
   const coverScale = getCoverScale(placement.width, placement.height);
   const scale = clamp(factor, coverScale, coverScale * maxZoom);
 
   return movePhoto(
     {
-      x: originX + (placement.x - originX) * scale,
-      y: originY + (placement.y - originY) * scale,
+      x: target.x + (placement.x - origin.x) * scale,
+      y: target.y + (placement.y - origin.y) * scale,
       width: placement.width * scale,
       height: placement.height * scale,
     },
