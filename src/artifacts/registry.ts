@@ -19,6 +19,7 @@ export const artifacts = {
     () => import("@/artifacts/ai-engineering-speculative-decoding")
   ),
   "casio-ac-reset": dynamic(() => import("@/artifacts/casio-ac-reset")),
+  "casio-cover-clips": dynamic(() => import("@/artifacts/casio-cover-clips")),
   "casio-lcd-holder": dynamic(() => import("@/artifacts/casio-lcd-holder")),
   "casio-photo-cropper": dynamic(
     () => import("@/artifacts/casio-photo-cropper")

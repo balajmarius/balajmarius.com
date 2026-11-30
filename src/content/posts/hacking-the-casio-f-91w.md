@@ -1,7 +1,7 @@
 ---
 title: Hacking the Casio F-91W
 label: Hardware
-createdAt: Nov 23, 2026
+createdAt: Nov 30, 2026
 ---
 
 I came across an _F-91W_ with its own wallpaper in a Reddit thread about watches and immediately wanted to give mine one too.
@@ -13,17 +13,17 @@ I came across an _F-91W_ with its own wallpaper in a Reddit thread about watches
   aria-describedby="casio-watch-photo-caption"
 />
 
-Sorry if the title made you expect a firmware hack. That was my first guess too, so I did a bit of digging and found out the wallpaper was a photo printed on transparency film and tucked behind the LCD.
+My first guess was that someone had changed the firmware, so I did a bit of digging and found out the wallpaper was a photo printed on transparency film and tucked behind the LCD.
 
 ## The print
 
-Picking the photo took the most work. I made a little cropper to get the framing right on a display that’s roughly `10×20mm` and tried it with a portrait of Richard Feynman, Bliss (the default Windows XP wallpaper) and a photo of the Golden Gate Bridge.
+Picking the photo took the most work, so I made a little cropper to get the framing right on a display that’s roughly `10×20mm`. I tried a portrait of Richard Feynman, Bliss (the default Windows XP wallpaper) and a photo of the Golden Gate Bridge.
 
 I wanted to see how much colour I could keep before the digits got hard to read, so I asked my agent to make a test sheet with copies at `100%`, `90%` and a few other opacities. The photos were small enough to fit nine columns and 21 rows on one A4 sheet, even with gaps for cutting.
 
-The print had to let light through, so with no printer or transparency film at home, I took the file to my local print shop, a whole sheet of tiny wallpapers cost less than a dollar.
+I needed to print on transparency film so light could pass through the photo, but I didn’t have the film or a printer at home. I took the file to my local print shop and got a whole sheet of tiny wallpapers for less than a dollar.
 
-The bridge at `70%` was my favourite because the colours stayed warm and the digits were easy to read. You can try the same opacity in the cropper.
+The bridge at `70%` was my favourite because the colours stayed warm and the digits were easy to read. If you want to see what that looks like with your own photo, you can try the same opacity in the cropper.
 
 <Artifact
   id="casio-photo-cropper"
@@ -36,11 +36,21 @@ The bridge at `70%` was my favourite because the colours stayed warm and the dig
 
 I took out the four screws with a [small screwdriver](https://www.amazon.de/s?k=watch+precision+phillips+screwdriver) and lifted off the back. With the case open, I used a [pair of tweezers](https://www.amazon.de/s?k=precision+tweezers) to take the rubber gasket out of its groove, then slipped the tip of a [strap removal tool](https://www.amazon.de/s?k=watch+spring+bar+tool) into the gap beside the module to lift it out.
 
-If you’re doing this yourself, keep that little gasket somewhere safe, it keeps water out, so it needs to sit flat in its groove when you screw the back on.
+That little gasket is what keeps water out, so keep it somewhere safe and make sure it sits flat in its groove when you screw the back on.
 
-The circuit board and LCD sit under a metal cover held in place by four clips. A small flathead screwdriver lets you free them one at a time. The tip fits under the clip, and a slight twist eases it outward past the plastic tab, once the clips were free, I lifted off the cover and took out the board. With both out, you can see a thin strip of conductive rubber in a slot behind the holder. That’s what connects the LCD to the board.
+The circuit board and LCD sit under a metal cover held in place by four clips. You can free them one at a time by slipping the tip of a small flathead screwdriver under each clip and twisting just enough to ease it outward past the plastic tab.
 
-I pressed down on the little tab, lifted and slid the LCD out, then removed the paper behind it to make room for the print. The LCD has three small dots on the left when you look at it from the front (they’ll come in handy later).
+<Artifact
+  id="casio-cover-clips"
+  name="casio-cover-clips"
+  title="Casio F-91W metal cover clip"
+  className="mx-auto aspect-3/1 max-w-140"
+  caption="The clip catches under the plastic tab and flexes outward to release."
+/>
+
+Once the clips were free, I lifted off the cover and took out the board. With both out, you can see a thin strip of conductive rubber tucked into a slot behind the holder, where it connects the LCD to the board.
+
+I pressed down on the little tab, lifted and slid the LCD out, then removed the paper behind it to make room for the print. When you look at the LCD from the front, the three small dots on the left help you remember which way it goes back in.
 
 <figure id="casio-lcd-holder" className="space-y-2 text-center text-gray-500 text-xs">
   <Artifact
@@ -57,7 +67,7 @@ I pressed down on the little tab, lifted and slid the LCD out, then removed the 
 
 ### Peeling the reflector
 
-The silver reflector stuck to the back of the LCD had to come off for the photo to show through. It took a bit of fiddling to lift a corner with the tip of a craft knife, and once I had enough to grab I slowly peeled the film away with tweezers.
+The silver reflector stuck to the back of the LCD had to come off for the photo to show through. It took a bit of fiddling with the tip of a craft knife to lift a corner far enough that I could grab it with tweezers and slowly peel the film away.
 
 <Artifact
   name="casio-reflector-peel"
@@ -66,7 +76,7 @@ The silver reflector stuck to the back of the LCD had to come off for the photo 
   aria-describedby="casio-reflector-peel-caption"
 />
 
-I cut out the bridge and stuck aluminium tape to the back of the print so it would reflect light back through the photo and make the digits easier to read. Then I laid the print flat in the holder with the picture facing the LCD.
+I cut the little photo of the bridge out of the sheet and stuck aluminium tape to the back so it would reflect light back through the photo and keep the digits easy to read. I laid the print flat in the holder with the picture facing the LCD and the tape facing the back of the watch.
 
 ### Putting it back together
 
@@ -74,13 +84,13 @@ I cut out the bridge and stuck aluminium tape to the back of the print so it wou
 
 With the print in place, I slid the top edge of the LCD into the holder, then pulled the tab aside from the back to ease the bottom edge in. Once the screen sat flat, the rubber strip went back into its slot, followed by the board and the metal cover, which clipped back on at all four points.
 
-The module wouldn’t go back into the case on my first try, the buttons were in the way, and pushing them outward gave the module enough room to slide in. With the gasket back in its groove, I screwed the back on.
+The module wouldn’t go back into the case on my first try because the buttons were in the way, so I pushed them outward to give it enough room to slide in. With the gasket back in its groove, I screwed the back on.
 
 ## The missing segments
 
-When I checked the watch, parts of a few digits were missing. I thought I’d damaged the LCD, so I looked up what to do and found a suggestion to try an AC reset. I didn’t even know you could do that.
+When I checked the watch, parts of a few digits were missing, and I thought I’d damaged the LCD. I looked up what to do and found a suggestion to try an AC reset, something I didn’t even know you could do.
 
-I took the back off again and left the battery in place, touched one tip of my metal tweezers to the contact inside the hole marked `AC` and the other to the upper-right clip on the battery holder, held them there for about two seconds. The missing segments came back, and the watch reset to its default time.
+I took the back off again and left the battery in place. I held one tip of my metal tweezers against the contact inside the hole marked `AC` and the other against the upper-right clip on the battery holder for about two seconds. The missing segments came back, and the watch reset to its default time.
 
 <figure id="casio-ac-reset" className="space-y-2 text-center text-gray-500 text-xs">
   <Artifact
@@ -96,4 +106,6 @@ I took the back off again and left the battery in place, touched one tip of my m
   </figcaption>
 </figure>
 
-With the watch back together and all the digits working, the bridge looked like part of the display, which was what had caught my eye in the Reddit post.
+## The finished watch
+
+Sometimes the photo makes it harder to read the time, but I love how the bridge looks behind the digits. The F-91W still looks as good as ever.
