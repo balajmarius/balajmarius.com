@@ -1,0 +1,59 @@
+.viewport {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  min-width: 320px;
+  height: auto;
+}
+
+.diagram text {
+  cursor: text;
+  font-family: var(--font-sans), sans-serif;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (width < 52rem) {
+  .geometry {
+    stroke-width: 1.65px;
+  }
+
+  .labels {
+    font-size: 21px;
+    opacity: 0.85;
+  }
+
+  .secondaryLabels {
+    font-size: 19px;
+    opacity: 0.7;
+  }
+
+  .requestLabel {
+    transform: translateX(17px);
+  }
+
+  .formula {
+    transform: translateY(-3px);
+  }
+
+  .formulaNote {
+    transform: translateY(4px);
+  }
+}
+
+@media (min-width: 52rem) {
+  .viewport {
+    width: max-content;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  .diagram {
+    width: 621px;
+  }
+}

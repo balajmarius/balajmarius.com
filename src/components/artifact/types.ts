@@ -5,4 +5,5 @@ import type { ArtifactName } from "@/artifacts/registry";
 export type ArtifactProps = {
   name: ArtifactName;
   title: string;
-} & HTMLAttributes<HTMLDivElement>;
+  caption?: string;
+} & HTMLAttributes<HTMLElement>;
