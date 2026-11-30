@@ -12,6 +12,7 @@ This blog post consists of notes based on the Kindle highlights I made while rea
 <Artifact
   name="ai-engineering-book"
   title="AI Engineering by Chip Huyen"
+  className="min-h-56 sm:min-h-83 md:min-h-89"
   caption="Drag to rotate"
 />
 
@@ -44,8 +45,9 @@ total latency ≈ TTFT + TPOT × (number of output tokens - 1)
 Input length primarily affects prefill and TTFT. Output length determines the number of sequential decoding steps and therefore has a large effect on total latency.
 
 <Artifact
-  name="inference-request-timeline"
+  name="ai-engineering-request-timeline"
   title="Time to first token and time per output token on a request timeline"
+  className="min-h-27 sm:min-h-34 md:min-h-36 lg:min-h-53"
 />
 
 ### FLOPs and FLOP/s
@@ -77,8 +79,9 @@ Because prefill and decode have different resource requirements, a large serving
 _Quantization_ represents model values with fewer bits. It reduces the memory footprint and can increase throughput. Weight-only quantization is popular because it is effective and relatively easy to apply, although aggressive quantization can affect model quality.
 
 <Artifact
-  name="inference-quantization"
+  name="ai-engineering-quantization"
   title="FP32 and INT8 weight storage"
+  className="min-h-32 sm:min-h-40 md:min-h-43"
   caption="Same network, fewer bits per weight."
 />
 
@@ -100,8 +103,9 @@ The target model is not checking whether the draft is factually correct. It chec
 This can be faster because verifying several tokens in parallel is more efficient than generating them one at a time with the target model. It works best when the draft model is fast and its acceptance rate is high. Structured outputs such as code can have high acceptance rates because many tokens are relatively predictable.
 
 <Artifact
-  name="inference-speculative-decoding"
+  name="ai-engineering-speculative-decoding"
   title="One round of speculative decoding"
+  className="min-h-39 sm:min-h-46 md:min-h-49"
   caption="This round keeps five draft tokens and adds a replacement."
 />
 
@@ -144,8 +148,9 @@ Attention optimization falls into three broad groups:
 PagedAttention divides the cache into non-contiguous blocks, which reduces fragmentation and enables more flexible memory use. Kernel optimization solves a related but different problem: it accelerates computation and reduces unnecessary data movement rather than primarily shrinking the cache.
 
 <Artifact
-  name="inference-kv-cache"
+  name="ai-engineering-kv-cache"
   title="The KV cache during one decoding step"
+  className="min-h-35 sm:min-h-41 md:min-h-44"
   caption="Each layer reuses earlier keys and values and appends a new pair."
 />
 

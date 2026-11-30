@@ -1,13 +1,14 @@
-.diagram {
+.viewport {
   width: 100%;
   min-width: 0;
   max-width: 426px;
   overflow-x: auto;
 }
 
-.diagram svg {
+.diagram {
+  display: block;
   width: 100%;
-  min-width: 340px;
+  min-width: 320px;
   height: auto;
 }
 
@@ -16,4 +17,8 @@
   font-family: var(--font-sans), sans-serif;
   -webkit-user-select: text;
   user-select: text;
+}
+
+.diagram text::selection {
+  fill: var(--color-white);
 }

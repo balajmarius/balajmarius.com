@@ -18,6 +18,10 @@
   user-select: text;
 }
 
+.diagram text::selection {
+  fill: var(--color-white);
+}
+
 @media (width < 52rem) {
   .geometry {
     stroke-width: 1.65px;

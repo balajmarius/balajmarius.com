@@ -42,6 +42,8 @@ For artifact work, leave shared website code unchanged, including `src/utils/key
 
 Register artifacts in `src/artifacts/registry.ts` and embed them in articles with the shared `<Artifact>` component.
 
+Use the same kebab-case prefix derived from the article title for all artifacts in an article. Use it in each artifact's directory name and registry key, for example `ai-engineering-book` and `ai-engineering-kv-cache`.
+
 ### Component Structure
 
 Each component lives in its own directory with three files:

@@ -17,3 +17,7 @@
   -webkit-user-select: text;
   user-select: text;
 }
+
+.diagram text::selection {
+  fill: var(--color-white);
+}

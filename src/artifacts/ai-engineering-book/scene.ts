@@ -30,6 +30,46 @@ type Drag = {
   active: boolean;
 };
 
+function batchBookMaterials(mesh: Mesh) {
+  const { geometry, material } = mesh;
+  const index = geometry.getIndex();
+  if (
+    !index ||
+    !Array.isArray(material) ||
+    material.some((item) => item.transparent)
+  ) {
+    return;
+  }
+
+  // ABOUTME: The exported mesh alternates materials across faces. Batch the opaque faces into one draw per material.
+  const batches = new Map<number, typeof geometry.groups>();
+  for (const group of geometry.groups) {
+    const slot = material.indexOf(material[group.materialIndex ?? 0]);
+    const batch = batches.get(slot);
+    if (batch) {
+      batch.push(group);
+    } else {
+      batches.set(slot, [group]);
+    }
+  }
+
+  const original = index.array.slice();
+  geometry.clearGroups();
+  let start = 0;
+  for (const [slot, groups] of batches) {
+    let count = 0;
+    for (const group of groups) {
+      index.array.set(
+        original.subarray(group.start, group.start + group.count),
+        start + count
+      );
+      count += group.count;
+    }
+    geometry.addGroup(start, count, slot);
+    start += count;
+  }
+}
+
 function disposeBook(book: Object3D) {
   const materials = new Set<Material>();
   const textures = new Set<Texture>();
@@ -169,6 +209,7 @@ export async function mountBook(
   const meshBounds = new Box3();
   for (const mesh of book.children) {
     if (mesh instanceof Mesh) {
+      batchBookMaterials(mesh);
       mesh.geometry.computeBoundingBox();
       mesh.updateMatrix();
       bookBounds.union(
@@ -319,9 +360,11 @@ export async function mountBook(
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       if (!drag.active) {
-        const distance =
-          event.pointerType === "touch" ? Math.abs(dx) : Math.hypot(dx, dy);
-        if (distance < 5) {
+        const startsDrag =
+          event.pointerType === "touch"
+            ? Math.abs(dx) >= 5 && Math.abs(dx) > Math.abs(dy)
+            : Math.hypot(dx, dy) >= 5;
+        if (!startsDrag) {
           return;
         }
         stage.setPointerCapture(event.pointerId);
@@ -345,7 +388,16 @@ export async function mountBook(
     { signal }
   );
   stage.addEventListener("pointercancel", finishDrag, { signal });
-  stage.addEventListener("lostpointercapture", finishDrag, { signal });
+  stage.addEventListener(
+    "lostpointercapture",
+    (event) => {
+      // ABOUTME: Touch starts with implicit capture on the canvas, which yields it to the stage on drag.
+      if (event.target === stage) {
+        finishDrag(event);
+      }
+    },
+    { signal }
+  );
   window.addEventListener("pointerup", finishDrag, { signal });
   window.addEventListener("blur", () => finishDrag(), { signal });
 
