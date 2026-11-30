@@ -1,4 +1,3 @@
-// ABOUTME: The F-91W's measured chime pitch is 8192 Hz. Use it for a short key beep.
 const beepFrequency = 8192;
 const beepDuration = 0.0625;
 const beepVolume = 0.12;
@@ -41,7 +40,5 @@ export async function playCasioBeep() {
 
     oscillator.start(start);
     oscillator.stop(end);
-  } catch {
-    // ABOUTME: The button still responds visually when audio is unavailable.
-  }
+  } catch {}
 }

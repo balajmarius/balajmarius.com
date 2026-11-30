@@ -26,8 +26,6 @@ const FoldersListCardArticle = ({
 }: FoldersListCardArticleProps) => {
   const t = useTranslations();
 
-  // ABOUTME: resolves icons declared via <link rel="icon"> too, unlike /favicon.ico,
-  // and is requested oversized so it stays crisp on high-density displays.
   const faviconUrl = `${FAVICON_RESOLVER_URL}?domain=${encodeURIComponent(domain)}&sz=${FOLDERS_CARD_FAVICON_SOURCE_SIZE}`;
 
   return (

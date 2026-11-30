@@ -127,7 +127,7 @@ Strict ordering, always use `@/*` path alias:
 
 ### Comments
 
-Use `// ABOUTME:` prefix for explanation comments on non-obvious patterns. Do not add comments for self-evident code.
+Use comments to explain non-obvious patterns. Do not add comments for self-evident code.
 
 ### Animations
 

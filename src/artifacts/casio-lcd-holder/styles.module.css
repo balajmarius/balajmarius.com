@@ -75,7 +75,6 @@
 
 .tabHandle {
   cursor: ns-resize;
-  /* ABOUTME: The handle and ripple share the center of the photographed tab opening. */
   top: 71.55%;
   left: 50.8%;
   width: max(44px, 31%);

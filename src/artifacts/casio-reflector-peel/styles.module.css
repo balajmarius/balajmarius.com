@@ -34,7 +34,6 @@
 
 @media (min-width: 48rem) {
   .diagram {
-    /* ABOUTME: The side labels extend beyond the article column in Paper. */
     position: relative;
     left: 50%;
     display: flex;

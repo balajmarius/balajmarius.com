@@ -41,7 +41,6 @@ function batchBookMaterials(mesh: Mesh) {
     return;
   }
 
-  // ABOUTME: The exported mesh alternates materials across faces. Batch the opaque faces into one draw per material.
   const batches = new Map<number, typeof geometry.groups>();
   for (const group of geometry.groups) {
     const slot = material.indexOf(material[group.materialIndex ?? 0]);
@@ -204,7 +203,6 @@ export async function mountBook(
     MathUtils.degToRad(0.4)
   );
 
-  // ABOUTME: Local bounds let the compact viewport keep the book in frame as it turns.
   const bookBounds = new Box3();
   const meshBounds = new Box3();
   for (const mesh of book.children) {
@@ -391,7 +389,6 @@ export async function mountBook(
   stage.addEventListener(
     "lostpointercapture",
     (event) => {
-      // ABOUTME: Touch starts with implicit capture on the canvas, which yields it to the stage on drag.
       if (event.target === stage) {
         finishDrag(event);
       }

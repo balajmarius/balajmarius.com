@@ -91,7 +91,6 @@ const lowerRailClip = "casio-lcd-holder-lower-rail";
 const frontTabClip = "casio-lcd-holder-front-clip";
 const frontTabMatMask = "casio-lcd-holder-front-tab-mat-mask";
 const frontTabMatBounds = { x: 530, y: 742, width: 208, height: 69 };
-// ABOUTME: Align clean rows from the same photo with the grid behind the bending tab.
 const frontTabMatPlacement =
   "matrix(0.99419 -0.00079 -0.00083 0.98491 -35.38 -435.95)";
 const upperRailOutline =
@@ -188,7 +187,6 @@ const ScreenAssembly = () => (
       >
         <use href={`#${screenTexture}`} />
         {y === 0 && (
-          // ABOUTME: Sample clean glass beside the original contacts so only the repositioned contacts are visible.
           <svg x={207} y={26} width={79} height={20} viewBox="287 26 79 20">
             <use href={`#${screenTexture}`} />
           </svg>
@@ -220,7 +218,6 @@ const TabStrip = ({
   const after =
     Math.sin((Math.PI * (index + 1)) / bendStripCount) ** 2 * tab.bend;
   const slope = (after - before) / width;
-  // ABOUTME: Each narrow strip shears to meet the next while the tab stays fixed at its ends.
   const getTransform = (value: number) =>
     `matrix(1 ${slope * value} 0 1 0 ${(before - slope * left) * value})`;
   useMotionValueEvent(progress, "change", (value) => {

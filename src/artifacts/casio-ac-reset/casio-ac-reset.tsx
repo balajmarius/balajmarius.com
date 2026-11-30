@@ -134,8 +134,6 @@ const wireRoute = ({ id, start }: Wire, tip: Point): Point[] => {
     return [start, { x: tip.x, y: start.y }, tip];
   }
 
-  // ABOUTME: Route the lower end underneath the dock at the nearer contact
-  // and around the module at the farther contact.
   const outer = Math.max(
     0,
     Math.min(1, (tip.x - contacts.clip.x) / (contacts.ac.x - contacts.clip.x))
@@ -340,7 +338,6 @@ const CasioAcReset = () => {
       if (movement < unplugDistance) {
         return;
       }
-      // ABOUTME: Let the end escape the same magnet before it can snap back in.
       active.excludedContact = active.attached;
       active.attached = null;
       setConnections((current) => ({ ...current, [wire.id]: null }));

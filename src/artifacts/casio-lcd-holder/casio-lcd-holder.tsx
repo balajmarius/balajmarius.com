@@ -169,7 +169,6 @@ const CasioLcdHolder = () => {
 
   const markScreenMoved = (animated: boolean) => {
     if (detachedLift.get() === null) {
-      // ABOUTME: Freeze the LCD at its current height before the plastic rebounds.
       detachedLift.set(clamp(tabProgress.get(), 0, 1));
       returnTabs(animated);
     }
@@ -296,7 +295,6 @@ const CasioLcdHolder = () => {
         (tilt - active.angle) * Math.min(1, Math.hypot(dx, dy) / 120);
       const startGrip = rotatePoint(active.grip, active.angle);
       const currentGrip = rotatePoint(active.grip, angle);
-      // ABOUTME: Offset the rotation so the point being held stays under the pointer.
       placeScreen(
         {
           x: active.offset.x + dx + startGrip.x - currentGrip.x,
@@ -331,7 +329,6 @@ const CasioLcdHolder = () => {
           : isReleased;
       settleTab(next, isReleased && !next);
     } else {
-      // ABOUTME: Dropping or losing pointer capture keeps the last rendered LCD pose.
       setScreenDragging(false);
     }
   };
