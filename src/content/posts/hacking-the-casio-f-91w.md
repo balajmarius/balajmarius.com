@@ -6,6 +6,12 @@ createdAt: Nov 23, 2026
 
 I came across an _F-91W_ with its own wallpaper in a Reddit thread about watches and immediately wanted to give mine one too.
 
+<Artifact
+  name="casio-watch-photo"
+  title="Finished Casio F-91W"
+  aria-describedby="casio-watch-photo-caption"
+/>
+
 At first I thought it was some kind of hardware upgrade, a bit of research showed me that the wallpaper was just a picture behind the LCD, sorry if the title gave you the same idea.
 
 If you want to try it on your own _F-91W_, a [small screwdriver](https://www.amazon.de/s?k=watch+precision+phillips+screwdriver), a [strap removal tool](https://www.amazon.de/s?k=watch+spring+bar+tool) and a [pair of tweezers](https://www.amazon.de/s?k=precision+tweezers) will get the watch open.
