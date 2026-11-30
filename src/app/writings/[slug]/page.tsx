@@ -54,7 +54,7 @@ const renderers = {
   ),
   table: (props: ComponentProps<"table">) => (
     <table
-      className="w-full border-collapse text-left xl:min-w-4xl"
+      className="w-full border-collapse text-left max-md:table-fixed max-md:hyphens-auto max-md:wrap-break-word xl:min-w-4xl"
       {...props}
     />
   ),
