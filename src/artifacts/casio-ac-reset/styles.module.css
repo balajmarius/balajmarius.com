@@ -1,0 +1,75 @@
+.stage {
+  --wire-blue: #0e63ff;
+  position: relative;
+  width: 100%;
+  max-width: 432px;
+  user-select: none;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.module {
+  filter: drop-shadow(0 5px 5px #1b284126);
+}
+
+.label {
+  fill: var(--wire-blue);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.wire {
+  fill: none;
+  stroke: var(--wire-blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plug {
+  fill: var(--wire-blue);
+  stroke: var(--wire-blue);
+}
+
+.plugRipple {
+  fill: var(--wire-blue);
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.socketRing {
+  fill: var(--color-gray-300);
+  stroke: var(--wire-blue);
+}
+
+.socket[data-highlighted] .socketRing,
+.socket[data-occupied] .socketRing {
+  fill: var(--color-blue-100);
+}
+
+.wireHit {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wireHit[data-dragging] {
+  cursor: grabbing;
+}
+
+.wireHit:focus-visible {
+  outline: 2px solid var(--wire-blue);
+  outline-offset: 2px;
+}

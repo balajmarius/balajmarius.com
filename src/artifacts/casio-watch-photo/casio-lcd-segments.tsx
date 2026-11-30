@@ -96,30 +96,66 @@ const digits = [
   ["top", "upperLeft", "upperRight", "middle", "lowerRight", "bottom"],
 ] as const satisfies readonly (readonly (keyof typeof digitSegments)[])[];
 
+type DigitSegment = keyof typeof digitSegments;
+
+const digitSegmentNames = Object.keys(digitSegments) as DigitSegment[];
+
 type DigitProps = {
   value: number;
   x: number;
   y: number;
   scaleX?: number;
   scaleY?: number;
+  inactiveOpacity?: number;
+  missingSegments?: readonly DigitSegment[];
 };
 
-const Digit = ({ value, x, y, scaleX = 1, scaleY = 1 }: DigitProps) => (
-  <g transform={`translate(${x} ${y}) scale(${scaleX} ${scaleY})`}>
-    {digits[value].map((segment) => (
-      <path key={segment} d={digitSegments[segment]} />
-    ))}
-  </g>
-);
+const Digit = ({
+  value,
+  x,
+  y,
+  scaleX = 1,
+  scaleY = 1,
+  inactiveOpacity = 0,
+  missingSegments,
+}: DigitProps) => {
+  const activeSegments: readonly DigitSegment[] = digits[value];
+  const visibleSegments = inactiveOpacity ? digitSegmentNames : activeSegments;
+
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scaleX} ${scaleY})`}>
+      {visibleSegments.map((segment) => {
+        const active =
+          activeSegments.includes(segment) &&
+          !missingSegments?.includes(segment);
+
+        return (
+          <path
+            key={segment}
+            d={digitSegments[segment]}
+            opacity={active ? undefined : inactiveOpacity}
+          />
+        );
+      })}
+    </g>
+  );
+};
+
+export { Digit as CasioDigit };
 
 type CasioDateSegmentsProps = {
-  weekday: (typeof CasioWeekdays)[number];
+  weekday?: (typeof CasioWeekdays)[number];
   day: number;
+  inactiveOpacity?: number;
 };
 
-export const CasioDateSegments = ({ weekday, day }: CasioDateSegmentsProps) => (
+export const CasioDateSegments = ({
+  weekday,
+  day,
+  inactiveOpacity,
+}: CasioDateSegmentsProps) => (
   <>
-    {[...weekday].map((letter, index) => (
+    {weekday?.split("").map((letter, index) => (
       <g
         key={letter}
         transform={
@@ -138,9 +174,17 @@ export const CasioDateSegments = ({ weekday, day }: CasioDateSegmentsProps) => (
         y={86}
         scaleX={0.68}
         scaleY={0.59}
+        inactiveOpacity={inactiveOpacity}
       />
     )}
-    <Digit value={day % 10} x={584} y={87} scaleX={0.68} scaleY={0.59} />
+    <Digit
+      value={day % 10}
+      x={584}
+      y={87}
+      scaleX={0.68}
+      scaleY={0.59}
+      inactiveOpacity={inactiveOpacity}
+    />
   </>
 );
 

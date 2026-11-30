@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 
 export const artifacts = {
+  "casio-ac-reset": dynamic(() => import("@/artifacts/casio-ac-reset")),
   "casio-lcd-holder": dynamic(() => import("@/artifacts/casio-lcd-holder")),
   "casio-photo-cropper": dynamic(
     () => import("@/artifacts/casio-photo-cropper")

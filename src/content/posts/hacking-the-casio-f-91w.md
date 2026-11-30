@@ -88,4 +88,17 @@ The buttons can catch the module on its way into the case, so pushing them outwa
 
 If some segments are missing from the digits after you put the watch back together, you might need an AC reset.
 
+<figure id="casio-ac-reset" className="space-y-2 text-center text-gray-500 text-xs">
+  <Artifact
+    name="casio-ac-reset"
+    title="Casio F-91W AC reset"
+    role="group"
+    aria-describedby="casio-ac-reset-caption"
+  />
+  <figcaption id="casio-ac-reset-caption">
+    Bridge the two contacts to reset the LCD.<br />
+    Either end of the cable can go to either contact.
+  </figcaption>
+</figure>
+
 With the back cover off and the battery still in place, touch one tip of a pair of metal tweezers to the contact inside the hole marked `AC` and the other to the upper-right clip on the metal battery holder. <span className="underline">Hold both tips there for about two seconds to reset the watch</span>.
