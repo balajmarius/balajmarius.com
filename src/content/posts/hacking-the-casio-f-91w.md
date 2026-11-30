@@ -34,7 +34,7 @@ Once the four screws are out and the back is off, you’ll see a rubber gasket a
 
 There’s a gap along the side of the case where the strap removal tool fits. Slip the tip in there and gently lift the module out.
 
-## LCD
+### LCD
 
 A metal cover holds the circuit board and LCD in place and clips onto the plastic holder at four points. Once you free the clips, the cover lifts off and you can take out the board.
 
@@ -42,7 +42,7 @@ Behind the plastic holder there’s a thin strip of conductive rubber. It connec
 
 At the front, a small plastic tab holds the LCD in place. Press down gently on the tab, then lift the screen and slide it out. The piece of paper behind it can come out too, since that’s where the picture goes.
 
-## Peeling the reflector
+### Peeling the reflector
 
 The LCD has several layers, and the silver reflector at the back is the one that has to come off for the picture to show through.
 
@@ -50,7 +50,7 @@ The film is stuck down, so use the tip of a craft knife to gently lift one corne
 
 Once you’ve cut out the print, stick a piece of aluminium tape to the back so it reflects light through the picture and makes the digits easier to read. Then lay the print flat in the plastic holder with the picture facing the LCD.
 
-## Putting it back together
+### Putting it back together
 
 <p className="underline">Before putting the LCD back in, look at it from the front and make sure the three small dots are on the left.</p>
 
