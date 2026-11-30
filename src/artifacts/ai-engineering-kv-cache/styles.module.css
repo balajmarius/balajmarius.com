@@ -1,13 +1,12 @@
 .diagram {
   width: 100%;
   min-width: 0;
-  max-width: 426px;
-  overflow-x: auto;
+  container-type: inline-size;
 }
 
 .diagram svg {
+  display: block;
   width: 100%;
-  min-width: 340px;
   height: auto;
 }
 
@@ -20,4 +19,12 @@
 
 .diagram text::selection {
   fill: var(--color-white);
+}
+
+.labels {
+  font-size: clamp(14.4px, calc(38px - 6cqw), 20px);
+}
+
+.notes {
+  font-size: clamp(13.2px, calc(37px - 6cqw), 19px);
 }

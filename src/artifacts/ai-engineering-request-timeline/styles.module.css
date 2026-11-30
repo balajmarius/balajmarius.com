@@ -1,25 +1,41 @@
 .viewport {
   width: 100%;
   min-width: 0;
-  overflow-x: auto;
+}
+
+.diagram,
+.compactDiagram {
+  width: 100%;
+  height: auto;
 }
 
 .diagram {
   display: block;
-  width: 100%;
-  min-width: 320px;
-  height: auto;
 }
 
-.diagram text {
+.compactDiagram {
+  display: none;
+}
+
+.viewport text {
   cursor: text;
   font-family: var(--font-sans), sans-serif;
   -webkit-user-select: text;
   user-select: text;
 }
 
-.diagram text::selection {
+.viewport text::selection {
   fill: var(--color-white);
+}
+
+@media (width < 30rem) {
+  .diagram {
+    display: none;
+  }
+
+  .compactDiagram {
+    display: block;
+  }
 }
 
 @media (width < 52rem) {
@@ -28,12 +44,12 @@
   }
 
   .labels {
-    font-size: 21px;
+    font-size: 19px;
     opacity: 0.85;
   }
 
   .secondaryLabels {
-    font-size: 19px;
+    font-size: 16px;
     opacity: 0.7;
   }
 
@@ -41,12 +57,8 @@
     transform: translateX(17px);
   }
 
-  .formula {
-    transform: translateY(-3px);
-  }
-
   .formulaNote {
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
 }
 
@@ -54,7 +66,6 @@
   .viewport {
     width: max-content;
     flex-shrink: 0;
-    overflow: visible;
   }
 
   .diagram {

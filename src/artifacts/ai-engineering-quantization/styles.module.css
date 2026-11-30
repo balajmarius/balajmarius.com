@@ -1,14 +1,12 @@
 .viewport {
   width: 100%;
   min-width: 0;
-  max-width: 426px;
-  overflow-x: auto;
+  container-type: inline-size;
 }
 
 .diagram {
   display: block;
   width: 100%;
-  min-width: 320px;
   height: auto;
 }
 
@@ -21,4 +19,12 @@
 
 .diagram text::selection {
   fill: var(--color-white);
+}
+
+.storageLabel {
+  font-size: clamp(13.63px, calc(37px - 6cqw), 20px);
+}
+
+.arrowLabel {
+  font-size: clamp(12.5px, calc(34px - 5.5cqw), 18px);
 }

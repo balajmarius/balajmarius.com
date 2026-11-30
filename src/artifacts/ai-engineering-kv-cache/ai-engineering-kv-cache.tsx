@@ -32,8 +32,13 @@ const InferenceKvCache = () => (
         />
       </g>
 
-      <g fill="#5e6c86" fontSize="14.4" dominantBaseline="central">
-        <g textAnchor="middle" fontSize="13.2">
+      <g
+        className={styles.labels}
+        fill="#5e6c86"
+        fontSize="14.4"
+        dominantBaseline="central"
+      >
+        <g className={styles.notes} textAnchor="middle" fontSize="13.2">
           <text x="281" y="126">
             Earlier tokens
           </text>
@@ -104,7 +109,7 @@ const InferenceKvCache = () => (
           ))}
         </g>
 
-        <g textAnchor="middle" fontSize="13.2">
+        <g className={styles.notes} textAnchor="middle" fontSize="13.2">
           <text x="281" y="311">
             Reused from cache
           </text>

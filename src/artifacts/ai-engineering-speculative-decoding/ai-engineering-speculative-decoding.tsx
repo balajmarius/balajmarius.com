@@ -2,10 +2,119 @@ import styles from "./styles.module.css";
 
 const draftTokens = ["The", "cat", "sat", "on", "the", "rug", "."];
 const outputTokens = ["The", "cat", "sat", "on", "the", "mat"];
+const compactColumn = (index: number) => 28 + index * 44;
+
+const CompactTokenRow = ({
+  tokens,
+  y,
+  highlightAccepted = false,
+}: {
+  tokens: string[];
+  y: number;
+  highlightAccepted?: boolean;
+}) => (
+  <g textAnchor="middle">
+    {tokens.map((token, index) => {
+      const x = compactColumn(index);
+      const accepted = highlightAccepted && index < tokens.length - 1;
+
+      return (
+        <g key={token}>
+          <rect
+            aria-hidden="true"
+            x={x - 18}
+            y={y}
+            width="36"
+            height="27"
+            rx="3"
+            fill="none"
+            stroke={accepted ? "#0e63ff" : "#6e7394"}
+          />
+          <text x={x} y={y + 13.5} fill={accepted ? "#3c65b7" : undefined}>
+            {token}
+          </text>
+        </g>
+      );
+    })}
+  </g>
+);
+
+const CompactSpeculativeDecoding = () => (
+  <svg className={styles.compactDiagram} viewBox="0 0 320 220" role="group">
+    <g aria-hidden="true" fill="none" stroke="#6e7394">
+      <path
+        d="M9 84H226V129H9a4 4 0 0 1 -4 -4V88a4 4 0 0 1 4 -4Z"
+        fill="#0e63ff0e"
+        stroke="none"
+      />
+      <rect x="5" y="84" width="310" height="45" rx="4" />
+      <path d="M226 84v45 M270 84v45 M288 100h8" opacity=".5" />
+      <path
+        d="M24 101l3 3 6 -6 M68 101l3 3 6 -6 M112 101l3 3 6 -6 M156 101l3 3 6 -6 M200 101l3 3 6 -6"
+        stroke="#0e63ff"
+      />
+      <path d="M245 97l6 6m0 -6l-6 6" />
+      <path
+        d="M28 54v8 M72 54v8 M116 54v8 M160 54v8 M204 54v8 M248 54v8 M292 54v8 M28 133v7 M72 133v7 M116 133v7 M160 133v7 M204 133v7 M248 133v7 M248 192v7"
+        opacity=".55"
+        strokeLinecap="round"
+        strokeDasharray="1 4"
+      />
+      <rect
+        x="274"
+        y="160"
+        width="36"
+        height="27"
+        rx="3"
+        opacity=".55"
+        strokeDasharray="3 5"
+      />
+    </g>
+    <g fill="#5e6c86" fontSize="14" dominantBaseline="central">
+      <text x="10" y="13">
+        Draft model
+      </text>
+      <text x="310" y="13" fontSize="12" textAnchor="end">
+        Proposes in order
+      </text>
+      <CompactTokenRow tokens={draftTokens} y={23} />
+
+      <text x="10" y="73">
+        Target model
+      </text>
+      <text x="310" y="73" fontSize="12" textAnchor="end">
+        One parallel pass
+      </text>
+      <g fontSize="12" textAnchor="middle">
+        <text x="116" y="116" fill="#3c65b7">
+          Accepted prefix
+        </text>
+        <text x="248" y="116">
+          Reject
+        </text>
+        <text x="292" y="116">
+          Discard
+        </text>
+      </g>
+
+      <text x="10" y="149">
+        Output
+      </text>
+      <text x="310" y="149" fontSize="12" textAnchor="end">
+        This round
+      </text>
+      <CompactTokenRow tokens={outputTokens} y={160} highlightAccepted />
+      <text x="248" y="209" fontSize="12" textAnchor="middle">
+        Replacement token
+      </text>
+    </g>
+  </svg>
+);
 
 const InferenceSpeculativeDecoding = () => (
   <div className={styles.diagram}>
-    <svg viewBox="20 115 510 235" role="group">
+    <CompactSpeculativeDecoding />
+    <svg className={styles.wideDiagram} viewBox="20 115 510 235" role="group">
       <g aria-hidden="true" fill="none" stroke="#6e7394">
         <path
           d="M155.5 171v13 M210 171v13 M264.5 171v13 M319 171v13 M373.5 171v13 M428 171v13 M482.5 171v13 M155.5 256v15 M210 256v15 M264.5 256v15 M319 256v15 M373.5 256v15 M428 256v15 M428 318v9"

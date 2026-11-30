@@ -1,14 +1,30 @@
 .diagram {
   width: 100%;
   min-width: 0;
-  max-width: 426px;
-  overflow-x: auto;
 }
 
-.diagram svg {
+.wideDiagram,
+.compactDiagram {
   width: 100%;
-  min-width: 340px;
   height: auto;
+}
+
+.wideDiagram {
+  display: block;
+}
+
+.compactDiagram {
+  display: none;
+}
+
+@media (width < 30rem) {
+  .wideDiagram {
+    display: none;
+  }
+
+  .compactDiagram {
+    display: block;
+  }
 }
 
 .diagram text {

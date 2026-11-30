@@ -18,7 +18,7 @@ const networkEdges =
 
 const Quantization = () => (
   <div className={styles.viewport}>
-    <svg className={styles.diagram} viewBox="38 108 484 196" role="group">
+    <svg className={styles.diagram} viewBox="38 103 484 201" role="group">
       <g aria-hidden="true" fill="none">
         <g stroke="#6E7394">
           <g transform="translate(70 204)">
@@ -73,13 +73,13 @@ const Quantization = () => (
         dominantBaseline="central"
         opacity=".72"
       >
-        <text x="146" y="116.59">
+        <text className={styles.storageLabel} x="146" y="116.59">
           FP32 · 32 bits/weight
         </text>
-        <text x="414" y="116.59" fill="#0039AA">
+        <text className={styles.storageLabel} x="414" y="116.59" fill="#0039AA">
           INT8 · 8 bits/weight
         </text>
-        <text x="303" y="187.16" fontSize="12.5">
+        <text className={styles.arrowLabel} x="303" y="187.16" fontSize="12.5">
           Quantization
         </text>
       </g>
