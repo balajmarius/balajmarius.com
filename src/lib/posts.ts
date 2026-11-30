@@ -12,7 +12,7 @@ export type Post = {
   title: string;
   author?: string;
   createdAt: Date;
-  label: "Book" | "LLMs" | "Dev" | "TIL";
+  label: "Book" | "LLMs" | "Dev" | "TIL" | "Hardware";
 };
 
 const postsDir = path.join(process.cwd(), "src/content/posts");

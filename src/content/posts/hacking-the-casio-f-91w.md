@@ -1,6 +1,6 @@
 ---
 title: Hacking the Casio F-91W
-label: Dev
+label: Hardware
 createdAt: Nov 23, 2026
 ---
 
