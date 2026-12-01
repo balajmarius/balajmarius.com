@@ -5,8 +5,6 @@ import matter from "gray-matter";
 import { getYear } from "date-fns/getYear";
 import { compareDesc } from "date-fns/compareDesc";
 
-import { isNullOrUndefined } from "@/utils/helpers";
-
 export type Post = {
   slug: string;
   title: string;
@@ -56,25 +54,20 @@ export const getPostSlugs = () => {
   return fileSlugs;
 };
 
-export const getPost = (slug?: string | string[]) => {
-  if (isNullOrUndefined(slug)) {
-    return;
-  }
-
+export const getPost = (slug: string) => {
   try {
     const filePath = path.join(postsDir, `${slug}.md`);
     const fileContents = fs.readFileSync(filePath, "utf8");
 
     const {
       content,
-      data: { title, createdAt, author, label },
+      data: { title, createdAt, author },
     } = matter(fileContents);
 
     return {
       title,
       createdAt,
       author,
-      label,
       slug,
       content,
     };

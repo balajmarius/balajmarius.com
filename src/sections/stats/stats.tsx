@@ -47,7 +47,7 @@ const Stats = ({ workouts }: StatsProps) => {
 
   return (
     <Section id="stats">
-      <Card color="primary">
+      <Card>
         <CardContent>
           <Typography variant="h2">
             {t("stats.latestTrainingSessions")}
@@ -79,7 +79,7 @@ const Stats = ({ workouts }: StatsProps) => {
             rel="noopener noreferrer"
             aria-label={t("stats.viewHevyProfile")}
           >
-            <IconButton as="span">
+            <IconButton>
               <SvgIconHevy size="small" aria-hidden="true" />
             </IconButton>
           </a>

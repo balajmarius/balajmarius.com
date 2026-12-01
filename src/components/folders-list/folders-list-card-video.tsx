@@ -11,7 +11,6 @@ import {
 type FoldersListCardVideoProps = {
   title: string;
   url: string;
-  summary: string | null;
 };
 
 const FoldersListCardVideo = ({ title, url }: FoldersListCardVideoProps) => {

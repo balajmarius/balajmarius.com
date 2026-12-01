@@ -50,11 +50,7 @@ const renderers = {
     />
   ),
   video: (link: Reading) => (
-    <FoldersListCardVideo
-      title={link.title}
-      url={link.url}
-      summary={link.summary}
-    />
+    <FoldersListCardVideo title={link.title} url={link.url} />
   ),
 };
 

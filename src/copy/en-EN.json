@@ -64,19 +64,14 @@
     "duration": "Duration",
     "date": "Date",
     "volume": "Volume",
-    "sets": "Sets",
     "viewHevyProfile": "View Hevy profile",
-    "workouts": "<serif>{count}</serif> workouts",
-    "kgs": "{count} kgs",
-    "mins": "{count} mins"
+    "workouts": "<serif>{count}</serif> workouts"
   },
   "error404": {
-    "title": "Page Not Found",
     "doesNotExist": "The page you are looking for does <serif>not exist</serif>."
   },
   "bookshelf": {
     "title": "Bookshelf",
-    "books": "Books",
     "moreBooks": "More books",
     "onMyBookshelf": "On my <serif>Bookshelf</serif>",
     "personalCollectionOfBooks": "This is a personal collection of books I physically own. I'm always happy to exchange books or lend them out, feel free to <serif><url>reach out</url></serif>.",
@@ -90,7 +85,6 @@
     "personalCommonplaceBook": "A personal commonplace book of ideas, passages, and references.",
     "readArticle": "Read article",
     "watchTheVideo": "Watch the video",
-    "quoteAuthor": "- <link>{author}</link>",
     "back": "Back",
     "backToFolders": "Back to folders"
   },

@@ -15,7 +15,6 @@ const svgIconSizeClassNames: SvgIconSizeMapping = {
   inherit: "size-auto",
   small: "size-4",
   medium: "size-6",
-  large: "size-8",
 };
 
 const SvgIcon = ({

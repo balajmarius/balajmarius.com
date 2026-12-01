@@ -1,30 +1,13 @@
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 
-type IconButtonBaseProps = {
+export type IconButtonProps = {
   children: ReactNode;
-};
+} & HTMLAttributes<HTMLSpanElement>;
 
-type IconButtonButtonProps = IconButtonBaseProps &
-  ButtonHTMLAttributes<HTMLButtonElement> & {
-    as?: "button";
-  };
-
-type IconButtonSpanProps = IconButtonBaseProps &
-  HTMLAttributes<HTMLSpanElement> & {
-    as: "span";
-  };
-
-export type IconButtonProps = IconButtonButtonProps | IconButtonSpanProps;
-
-const IconButton = ({
-  as: Component = "button",
-  children,
-  className,
-  ...props
-}: IconButtonProps) => {
+const IconButton = ({ children, className, ...props }: IconButtonProps) => {
   return (
-    <Component
+    <span
       className={twMerge(
         "flex items-center justify-center rounded-full px-1 py-1 bg-white cursor-pointer",
         className
@@ -32,7 +15,7 @@ const IconButton = ({
       {...props}
     >
       {children}
-    </Component>
+    </span>
   );
 };
 

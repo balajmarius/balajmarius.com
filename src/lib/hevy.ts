@@ -29,17 +29,15 @@ type HevyAPIWorkoutsResponse = {
 
 type HevyAPIWorkout = HevyAPIWorkoutsResponse["workouts"][number];
 type HevyAPIExercise = HevyAPIWorkout["exercises"][number];
-type HevyAPIExerciseSet = HevyAPIExercise["sets"][number];
 
-export type Workout = {
+type Workout = {
   duration: string;
   createdAt: string;
-  volume: string;
 };
 
 export type Workouts = {
   count: number;
-  weights: Workout | null;
+  weights: (Workout & { volume: string }) | null;
   boxing: Workout | null;
 };
 
@@ -50,29 +48,24 @@ const instance = axios.create({
   },
 });
 
-const calculateVolume = (sets: ReadonlyArray<HevyAPIExerciseSet>) => {
-  return sets.reduce((total, set) => {
-    if (isNullOrUndefined(set.weight_kg) || isNullOrUndefined(set.reps)) {
-      return total;
-    }
-    return total + set.weight_kg * set.reps;
-  }, WORKOUTS_VOLUME);
+const calculateVolume = (exercises: ReadonlyArray<HevyAPIExercise>) => {
+  return exercises
+    .flatMap((exercise) => exercise.sets)
+    .reduce((total, set) => {
+      if (isNullOrUndefined(set.weight_kg) || isNullOrUndefined(set.reps)) {
+        return total;
+      }
+      return total + set.weight_kg * set.reps;
+    }, WORKOUTS_VOLUME);
 };
 
-const getWorkout = (workout?: HevyAPIWorkout) => {
-  if (isNullOrUndefined(workout)) {
-    return null;
-  }
-
-  const sets = workout.exercises.flatMap((exercise) => exercise.sets);
+const getWorkout = (workout: HevyAPIWorkout): Workout => {
   const createdAt = format(workout.created_at, "MMM d");
   const duration = differenceInMinutes(workout.end_time, workout.start_time);
-  const volume = calculateVolume(sets);
 
   return {
     createdAt,
     duration: toMinutes(duration),
-    volume: toKilograms(volume),
   };
 };
 
@@ -90,8 +83,13 @@ export const getWorkouts = async () => {
   );
 
   return {
-    boxing: getWorkout(boxing),
-    weights: getWorkout(weights),
+    boxing: boxing ? getWorkout(boxing) : null,
+    weights: weights
+      ? {
+          ...getWorkout(weights),
+          volume: toKilograms(calculateVolume(weights.exercises)),
+        }
+      : null,
     count: workoutsCountResponse.data.workout_count,
   };
 };
