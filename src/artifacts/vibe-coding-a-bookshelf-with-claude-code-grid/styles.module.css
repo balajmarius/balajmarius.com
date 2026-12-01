@@ -4,17 +4,6 @@
   width: 100%;
 }
 
-.scrollArea {
-  aspect-ratio: 748 / 791;
-  overflow: auto;
-  scrollbar-width: none;
-}
-
-.scrollArea:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
