@@ -1,7 +1,9 @@
+import DiagramSvg from "@/artifacts/ai-engineering-diagrams/diagram-svg";
+
 import styles from "./styles.module.css";
 
 const CompactTimeline = () => (
-  <svg className={styles.compactDiagram} viewBox="0 0 320 176" role="group">
+  <DiagramSvg className={styles.compactDiagram} viewBox={[0, 0, 320, 176]}>
     <g aria-hidden="true" fill="none" stroke="#6e7394">
       <path
         d="M16 22H267 M12 26l8 -8 M127 26l8 -8 M263 26l8 -8 M131 117H267 M127 121l8 -8 M188 121l8 -8 M263 121l8 -8"
@@ -28,12 +30,7 @@ const CompactTimeline = () => (
       <circle cx="16" cy="81" r="3" />
       <path d="M131 76v10" stroke="#0e63ff" />
     </g>
-    <g
-      fill="#455574"
-      fontSize="13"
-      textAnchor="middle"
-      dominantBaseline="central"
-    >
+    <g fill="#455574" textAnchor="middle" dominantBaseline="central">
       <text x="73.5" y="10">
         TTFT
       </text>
@@ -55,7 +52,7 @@ const CompactTimeline = () => (
       <text x="131" y="98" fill="#0039aa">
         First token
       </text>
-      <text x="308" y="98" textAnchor="end" fontSize="12" opacity=".7">
+      <text x="308" y="98" textAnchor="end" opacity=".7">
         Time
       </text>
       <text x="161.5" y="128">
@@ -67,23 +64,18 @@ const CompactTimeline = () => (
       <text x="199" y="147">
         TPOT = (Δt₁ + Δt₂) / 2
       </text>
-      <text x="199" y="166" fontSize="12" opacity=".7">
+      <text x="199" y="166" opacity=".7">
         Average time per output token
       </text>
     </g>
-  </svg>
+  </DiagramSvg>
 );
 
 const RequestTimeline = () => (
-  <div className={styles.viewport}>
+  <>
     <CompactTimeline />
-    <svg className={styles.diagram} viewBox="0 108 728.873 251" role="group">
-      <g
-        className={styles.geometry}
-        aria-hidden="true"
-        fill="none"
-        stroke="#6E7394"
-      >
+    <DiagramSvg className={styles.wideDiagram} viewBox={[0, 108, 728.873, 258]}>
+      <g aria-hidden="true" fill="none" stroke="#6E7394">
         <path
           d="M45.927 154V219 M335.901 154v21 M648.412 154v21 M335.901 214v6 M466.615 214v6 M648.412 214v6 M335.901 241v5 M335.901 268v11 M466.615 246v33 M648.412 246v33"
           opacity=".55"
@@ -109,12 +101,7 @@ const RequestTimeline = () => (
         <circle cx="45.927" cy="230" r="3.5" />
         <path d="M335.901 222v16" stroke="#0E63FF" />
       </g>
-      <g
-        fill="#455574"
-        fontSize="12.91"
-        textAnchor="middle"
-        dominantBaseline="central"
-      >
+      <g fill="#455574" textAnchor="middle" dominantBaseline="central">
         <g className={styles.labels} opacity=".72">
           <text x="190.92" y="124.89">
             TTFT
@@ -147,7 +134,7 @@ const RequestTimeline = () => (
             TPOT = (Δt₁ + Δt₂) / 2
           </text>
         </g>
-        <g className={styles.secondaryLabels} fontSize="11.74" opacity=".5">
+        <g className={styles.secondaryLabels} opacity=".5">
           <text x="701" y="254.48">
             Time
           </text>
@@ -156,8 +143,8 @@ const RequestTimeline = () => (
           </text>
         </g>
       </g>
-    </svg>
-  </div>
+    </DiagramSvg>
+  </>
 );
 
 export default RequestTimeline;

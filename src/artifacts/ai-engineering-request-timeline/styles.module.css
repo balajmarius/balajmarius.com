@@ -1,55 +1,25 @@
-.viewport {
-  width: 100%;
-  min-width: 0;
-}
-
-.diagram,
-.compactDiagram {
-  width: 100%;
-  height: auto;
-}
-
-.diagram {
-  display: block;
-}
-
 .compactDiagram {
   display: none;
 }
 
-.viewport text {
-  cursor: text;
-  font-family: var(--font-sans), sans-serif;
-  -webkit-user-select: text;
-  user-select: text;
-}
-
-.viewport text::selection {
-  fill: var(--color-white);
-}
-
 @media (width < 30rem) {
-  .diagram {
+  .wideDiagram {
     display: none;
   }
 
   .compactDiagram {
+    --diagram-viewport-width: calc(100% + 16px);
     display: block;
+    flex-shrink: 0;
   }
 }
 
 @media (width < 52rem) {
-  .geometry {
-    stroke-width: 1.65px;
-  }
-
   .labels {
-    font-size: 19px;
     opacity: 0.85;
   }
 
   .secondaryLabels {
-    font-size: 16px;
     opacity: 0.7;
   }
 
@@ -63,12 +33,8 @@
 }
 
 @media (min-width: 52rem) {
-  .viewport {
-    width: max-content;
+  .wideDiagram {
+    --diagram-viewport-width: 621px;
     flex-shrink: 0;
-  }
-
-  .diagram {
-    width: 621px;
   }
 }

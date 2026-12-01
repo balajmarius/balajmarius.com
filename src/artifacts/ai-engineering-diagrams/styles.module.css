@@ -1,0 +1,31 @@
+.viewport {
+  container-type: inline-size;
+  width: var(--diagram-viewport-width, 100%);
+  min-width: 0;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.diagram text {
+  cursor: text;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.75rem;
+  /* Convert the label size into SVG units by undoing the viewBox scale. */
+  font-size: calc(0.75rem * tan(atan2(var(--viewbox-width), 100cqw)));
+  font-weight: 400;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.diagram text::selection {
+  fill: var(--color-white);
+}
+
+.diagram :is(path, rect, circle) {
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}

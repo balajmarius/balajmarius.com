@@ -1,3 +1,5 @@
+import DiagramSvg from "@/artifacts/ai-engineering-diagrams/diagram-svg";
+
 import styles from "./styles.module.css";
 
 const draftTokens = ["The", "cat", "sat", "on", "the", "rug", "."];
@@ -40,15 +42,15 @@ const CompactTokenRow = ({
 );
 
 const CompactSpeculativeDecoding = () => (
-  <svg className={styles.compactDiagram} viewBox="0 0 320 220" role="group">
+  <DiagramSvg className={styles.compactDiagram} viewBox={[0, 0, 320, 220]}>
     <g aria-hidden="true" fill="none" stroke="#6e7394">
       <path
-        d="M9 84H226V129H9a4 4 0 0 1 -4 -4V88a4 4 0 0 1 4 -4Z"
+        d="M9 84H223V129H9a4 4 0 0 1 -4 -4V88a4 4 0 0 1 4 -4Z"
         fill="#0e63ff0e"
         stroke="none"
       />
-      <rect x="5" y="84" width="310" height="45" rx="4" />
-      <path d="M226 84v45 M270 84v45 M288 100h8" opacity=".5" />
+      <rect x="5" y="84" width="313" height="45" rx="4" />
+      <path d="M223 84v45 M267 84v45 M288 100h8" opacity=".5" />
       <path
         d="M24 101l3 3 6 -6 M68 101l3 3 6 -6 M112 101l3 3 6 -6 M156 101l3 3 6 -6 M200 101l3 3 6 -6"
         stroke="#0e63ff"
@@ -70,11 +72,11 @@ const CompactSpeculativeDecoding = () => (
         strokeDasharray="3 5"
       />
     </g>
-    <g fill="#5e6c86" fontSize="14" dominantBaseline="central">
+    <g fill="#5e6c86" dominantBaseline="central">
       <text x="10" y="13">
         Draft model
       </text>
-      <text x="310" y="13" fontSize="12" textAnchor="end">
+      <text x="310" y="13" textAnchor="end">
         Proposes in order
       </text>
       <CompactTokenRow tokens={draftTokens} y={23} />
@@ -82,17 +84,17 @@ const CompactSpeculativeDecoding = () => (
       <text x="10" y="73">
         Target model
       </text>
-      <text x="310" y="73" fontSize="12" textAnchor="end">
+      <text x="310" y="73" textAnchor="end">
         One parallel pass
       </text>
-      <g fontSize="12" textAnchor="middle">
+      <g textAnchor="middle">
         <text x="116" y="116" fill="#3c65b7">
           Accepted prefix
         </text>
-        <text x="248" y="116">
+        <text x="244" y="116">
           Reject
         </text>
-        <text x="292" y="116">
+        <text x="292.5" y="116">
           Discard
         </text>
       </g>
@@ -100,21 +102,21 @@ const CompactSpeculativeDecoding = () => (
       <text x="10" y="149">
         Output
       </text>
-      <text x="310" y="149" fontSize="12" textAnchor="end">
+      <text x="310" y="149" textAnchor="end">
         This round
       </text>
       <CompactTokenRow tokens={outputTokens} y={160} highlightAccepted />
-      <text x="248" y="209" fontSize="12" textAnchor="middle">
+      <text x="248" y="209" textAnchor="middle">
         Replacement token
       </text>
     </g>
-  </svg>
+  </DiagramSvg>
 );
 
 const InferenceSpeculativeDecoding = () => (
-  <div className={styles.diagram}>
+  <>
     <CompactSpeculativeDecoding />
-    <svg className={styles.wideDiagram} viewBox="20 115 510 235" role="group">
+    <DiagramSvg className={styles.wideDiagram} viewBox={[-20, 115, 550, 240]}>
       <g aria-hidden="true" fill="none" stroke="#6e7394">
         <path
           d="M155.5 171v13 M210 171v13 M264.5 171v13 M319 171v13 M373.5 171v13 M428 171v13 M482.5 171v13 M155.5 256v15 M210 256v15 M264.5 256v15 M319 256v15 M373.5 256v15 M428 256v15 M428 318v9"
@@ -145,11 +147,11 @@ const InferenceSpeculativeDecoding = () => (
         />
       </g>
 
-      <g fill="#5e6c86" fontSize="14.4" dominantBaseline="central">
-        <text x="27" y="140.2">
+      <g fill="#5e6c86" dominantBaseline="central">
+        <text x="-12" y="140.2">
           Draft model
         </text>
-        <text x="27" y="156.4" fontSize="12">
+        <text x="-12" y="158.4">
           Proposes in order
         </text>
 
@@ -175,14 +177,14 @@ const InferenceSpeculativeDecoding = () => (
           );
         })}
 
-        <text x="27" y="209.2">
+        <text x="-12" y="209.2">
           Target model
         </text>
-        <text x="27" y="225.4" fontSize="12">
+        <text x="-12" y="227.4">
           One parallel pass
         </text>
-        <g textAnchor="middle" fontSize="12">
-          <text x="263.4" y="232" fill="#3c65b7" fontSize="13.2">
+        <g textAnchor="middle">
+          <text x="263.4" y="232" fill="#3c65b7">
             Accepted prefix
           </text>
           <text x="428" y="232">
@@ -193,10 +195,10 @@ const InferenceSpeculativeDecoding = () => (
           </text>
         </g>
 
-        <text x="27" y="288.2">
+        <text x="-12" y="288.2">
           Output
         </text>
-        <text x="27" y="304.4" fontSize="12">
+        <text x="-12" y="306.4">
           This round
         </text>
 
@@ -228,12 +230,12 @@ const InferenceSpeculativeDecoding = () => (
           );
         })}
 
-        <text x="428" y="338.4" fontSize="12" textAnchor="middle">
+        <text x="428" y="338.4" textAnchor="middle">
           Replacement token
         </text>
       </g>
-    </svg>
-  </div>
+    </DiagramSvg>
+  </>
 );
 
 export default InferenceSpeculativeDecoding;
