@@ -1,0 +1,54 @@
+[
+  {
+    "title": "The Hundred-Page Machine Learning Book",
+    "author": "Andriy Burkov",
+    "backgroundColor": "#343434",
+    "color": "#ebebeb",
+    "width": 385,
+    "height": 85,
+    "coverDisplayHeight": 60,
+    "cover": {
+      "src": "/images/bookshelf/the-hundred-page-machine-learning-book@2x.webp",
+      "width": 324,
+      "height": 400
+    }
+  },
+  {
+    "title": "A History of the Bible",
+    "author": "John Barton",
+    "backgroundColor": "#0e2a51",
+    "color": "#e8ebee",
+    "width": 360,
+    "height": 80,
+    "coverDisplayHeight": 70,
+    "cover": null
+  },
+  {
+    "title": "Watchmen",
+    "author": "Alan Moore & Dave Gibbons",
+    "backgroundColor": "#fcf003",
+    "color": "#2e2d1f",
+    "width": 444,
+    "height": 98,
+    "coverDisplayHeight": 74,
+    "cover": {
+      "src": "/images/bookshelf/watchmen@2x.webp",
+      "width": 260,
+      "height": 400
+    }
+  },
+  {
+    "title": "The Prince",
+    "author": "Machiavelli",
+    "backgroundColor": "#192bad",
+    "color": "#e8e8ee",
+    "width": 420,
+    "height": 88,
+    "coverDisplayHeight": 74,
+    "cover": {
+      "src": "/images/bookshelf/the-prince@2x.webp",
+      "width": 239,
+      "height": 400
+    }
+  }
+]

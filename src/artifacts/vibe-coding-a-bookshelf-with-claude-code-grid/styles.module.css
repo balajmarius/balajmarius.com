@@ -1,0 +1,31 @@
+.viewport {
+  container-type: inline-size;
+  min-width: 0;
+  width: 100%;
+}
+
+.scrollArea {
+  aspect-ratio: 748 / 791;
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.scrollArea:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 5.615cqw 1.604cqw;
+  padding-inline-end: 0.535cqw;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3.209cqw;
+}

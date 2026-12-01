@@ -1,0 +1,238 @@
+.window {
+  --window-border: #d7d9e3;
+  --divider: #e6e7ef;
+  --toolbar: #edeef5;
+  --column-bar: #f7f7fb;
+  --muted: #565c71;
+  --row-height: 36px;
+  --column-height: 28px;
+  container-type: inline-size;
+  width: min(100%, 372px);
+  min-width: 0;
+  margin-block: 20px 28px;
+  overflow: hidden;
+  border: 1px solid var(--window-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow:
+    0 2px 6px #22264312,
+    0 14px 26px -8px #272a4740;
+  color: #242738;
+  font:
+    13px/1.35 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.titleBar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 54px;
+  padding-inline: 20px;
+  background: var(--toolbar);
+  border-bottom: 1px solid var(--window-border);
+}
+
+.windowLights {
+  display: flex;
+  gap: 8px;
+}
+
+.windowLights > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f36666;
+  box-shadow: inset 0 0 0 1px #2721291a;
+}
+
+.windowLights > span:nth-child(2) {
+  background: #f5bb48;
+}
+
+.windowLights > span:nth-child(3) {
+  background: #54bf65;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.count {
+  justify-self: end;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.scrollArea {
+  max-height: calc(var(--column-height) + 8 * var(--row-height));
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #a4a8ba transparent;
+}
+
+.scrollArea:focus-visible {
+  outline: 2px solid #5366ad;
+  outline-offset: -2px;
+}
+
+.files {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.files th,
+.files td {
+  padding-inline: 12px;
+}
+
+.files th {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: var(--column-height);
+  background: var(--column-bar);
+  box-shadow: inset 0 -1px var(--divider);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.files th:first-child {
+  width: 46%;
+  padding-inline-start: 28px;
+}
+
+.files td {
+  height: var(--row-height);
+  border-bottom: 1px solid var(--divider);
+}
+
+.files td:first-child {
+  padding-inline-start: 28px;
+}
+
+.files tr:nth-child(even) td {
+  background: #fafafe;
+}
+
+.files td:nth-child(2) {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.thumbnail {
+  --paper: #be4923;
+  --spine: #6a2f20;
+  --ink: #fee4ae;
+  --motif: #e48632;
+  --art: radial-gradient(ellipse, var(--motif) 62%, transparent 65%);
+  box-sizing: content-box;
+  flex: none;
+  width: 18px;
+  height: 25px;
+  border: 2px solid #fff;
+  border-radius: 2px;
+  outline: 1px solid #d5d8e6;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 62% 20% / 54% 1px,
+    linear-gradient(var(--ink), var(--ink)) 55% 31% / 35% 1px,
+    var(--art) 63% 73% / 66% 43%,
+    linear-gradient(90deg, var(--spine) 16%, var(--paper) 16%);
+  background-clip: content-box;
+  background-origin: content-box;
+  background-repeat: no-repeat;
+}
+
+.thumbnail[data-palette="1"] {
+  --paper: #cf8842;
+  --spine: #93613c;
+  --ink: #6e402a;
+  --motif: #e7b770;
+  --art: repeating-linear-gradient(
+    45deg,
+    var(--motif) 0 2px,
+    transparent 2px 4px
+  );
+}
+
+.thumbnail[data-palette="2"] {
+  --paper: #d3a784;
+  --spine: #764e35;
+  --ink: #663527;
+  --motif: #ac5732;
+}
+
+.thumbnail[data-palette="3"] {
+  --paper: #9c5541;
+  --spine: #60392f;
+  --ink: #f0d7a4;
+  --motif: #dd9e67;
+  --art: linear-gradient(
+    135deg,
+    transparent 20%,
+    var(--motif) 20% 73%,
+    transparent 73%
+  );
+}
+
+.thumbnail[data-palette="4"] {
+  --paper: #74694a;
+  --spine: #514733;
+  --ink: #fae4a8;
+  --motif: #c99c62;
+}
+
+.thumbnail[data-palette="5"] {
+  --paper: #cc7141;
+  --spine: #8d482e;
+  --ink: #ffdf9a;
+  --motif: #739486;
+  --art: linear-gradient(45deg, var(--motif) 48%, transparent 48%);
+}
+
+.thumbnail[data-palette="6"] {
+  --paper: #bfac87;
+  --spine: #817766;
+  --ink: #753b32;
+  --motif: #7e9e98;
+}
+
+.thumbnail[data-palette="7"] {
+  --paper: #c69177;
+  --spine: #855747;
+  --ink: #662f32;
+  --motif: #e8ba84;
+}
+
+@container (width < 20rem) {
+  .files th:first-child {
+    width: 37%;
+  }
+
+  .files th:first-child,
+  .files td:first-child {
+    padding-inline-start: 14px;
+  }
+
+  .files td:nth-child(2) {
+    font-size: 11px;
+  }
+}

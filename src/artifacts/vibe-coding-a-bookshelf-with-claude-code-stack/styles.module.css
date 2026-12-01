@@ -1,0 +1,56 @@
+.viewport {
+  container-type: inline-size;
+  inline-size: min(100%, 444px);
+}
+
+.stack {
+  display: grid;
+  justify-items: center;
+  gap: 0.45cqw;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 7.2cqw;
+  inline-size: var(--book-width);
+  min-block-size: var(--book-height);
+  padding: 0.5cqw 7.2cqw;
+  border-radius: 0.25rem;
+}
+
+.details {
+  display: grid;
+  gap: 0.45cqw;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(0.6875rem, 2.7cqw, 0.75rem);
+  font-style: italic;
+  line-height: 1.375;
+}
+
+.title {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(0.75rem, 3.6cqw, 1rem);
+  line-height: 1.375;
+}
+
+.cover {
+  inline-size: auto;
+  block-size: var(--cover-height);
+  border-radius: 1px;
+}
+
+/* The English edition shown in the article predates the catalog's local edition. */
+.referenceCover {
+  inline-size: 10.135cqw;
+  block-size: var(--cover-height);
+  background-image: url("/images/vibe-coding-a-bookshelf-with-claude-code/stack-ui-on-mobile.webp");
+  background-position: -72.86cqw -20.72cqw;
+  background-repeat: no-repeat;
+  background-size: 100cqw auto;
+}

@@ -10,7 +10,7 @@ import { Artifact } from "@/components/artifact";
 import { getPost, getPostSlugs } from "@/lib/posts";
 
 import { APP_URL } from "@/utils/const";
-import { isNullOrUndefined } from "@/utils/helpers";
+import { cn, isNullOrUndefined } from "@/utils/helpers";
 
 import PostContent from "@/app/writings/[slug]/writings-slug-client";
 
@@ -18,8 +18,38 @@ type PostPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+type ArticleMarkdownNode = {
+  type: string;
+  name?: string | null;
+  children?: ArticleMarkdownNode[];
+};
+
+const ArticleImage = ({ className, ...props }: ComponentProps<"img">) => (
+  // oxlint-disable-next-line next/no-img-element -- Article MDX images can omit dimensions.
+  <img {...props} className={cn("rounded-3xl", className)} />
+);
+
+const remarkArticleImages = () => {
+  const visit = (node: ArticleMarkdownNode) => {
+    // MDX only uses the img renderer for generated Markdown images.
+    if (
+      (node.type === "mdxJsxFlowElement" ||
+        node.type === "mdxJsxTextElement") &&
+      node.name === "img"
+    ) {
+      node.name = "ArticleImage";
+    }
+
+    node.children?.forEach(visit);
+  };
+
+  return visit;
+};
+
 const renderers = {
   Artifact,
+  ArticleImage,
+  img: ArticleImage,
   p: (props: ComponentProps<"p">) => <p {...props} />,
   a: (props: ComponentProps<"a">) => (
     <a
@@ -143,7 +173,9 @@ const PostPage = async ({ params }: PostPageProps) => {
         <MDXRemote
           source={post.content}
           components={renderers}
-          options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          options={{
+            mdxOptions: { remarkPlugins: [remarkGfm, remarkArticleImages] },
+          }}
         />
       </PostContent>
     </>

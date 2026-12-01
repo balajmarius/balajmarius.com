@@ -51,10 +51,12 @@ afternoon, I photographed every book I own: spines, covers, duplicates, and
 the occasional blurry thumb. **Four hundred and seventy photos in total**. Once
 the images were on my laptop, I opened Claude.
 
-<figure className="space-y-2 text-center text-gray-500 text-xs">
-  <img src="/images/vibe-coding-a-bookshelf-with-claude-code/470-shots-one-afternoon.webp" alt="470 shots, one afternoon" />
-  <figcaption>470 shots, one afternoon</figcaption>
-</figure>
+<Artifact
+  name="vibe-coding-a-bookshelf-with-claude-code-dataset"
+  title="Bookshelf photo dataset"
+  className="min-h-105"
+  caption="470 shots, one afternoon"
+/>
 
 The first steps were mechanical. Renaming files. Converting `HEIC` to `JPG`. Then
 I asked for something real: a script that sends each image to OpenAI's vision
@@ -111,10 +113,12 @@ my physical bookshelf instead. What makes it interesting is not the covers,
 but the spines. Different widths, uneven pressure, colors blending into a
 single texture.
 
-<figure className="space-y-2 text-center text-gray-500 text-xs">
-  <img src="/images/vibe-coding-a-bookshelf-with-claude-code/the-shelf-version-zero.webp" alt="The shelf, version zero" />
-  <figcaption>The shelf, version zero</figcaption>
-</figure>
+<Artifact
+  name="vibe-coding-a-bookshelf-with-claude-code-grid"
+  title="Early bookshelf cover grid"
+  className="aspect-748/791"
+  caption="The shelf, version zero"
+/>
 
 That was the thing I wanted to recreate.
 
@@ -185,10 +189,12 @@ cramped. I wanted an alternative layout: books lying flat, stacked vertically,
 readable without tilting your head. I pointed Claude at the shelf
 implementation and asked for a stack view.
 
-<figure className="space-y-2 text-center text-gray-500 text-xs">
-  <img src="/images/vibe-coding-a-bookshelf-with-claude-code/stack-ui-on-mobile.webp" alt="Stack UI on mobile" />
-  <figcaption>Stack UI on mobile</figcaption>
-</figure>
+<Artifact
+  name="vibe-coding-a-bookshelf-with-claude-code-stack"
+  title="Bookshelf stack view"
+  className="aspect-444/357"
+  caption="Stack UI on mobile"
+/>
 
 It read the code, inferred the patterns, and reused them: animation timing,
 color extraction, scroll based opacity, the same data shape. It built the new
