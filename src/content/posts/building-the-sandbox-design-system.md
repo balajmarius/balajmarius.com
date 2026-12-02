@@ -21,7 +21,7 @@ Given our positive experiences with _Tailwind_ and its extensive ecosystem, we
 built a proof of concept using variant-driven components with
 [cva](https://cva.style/docs).
 
-<figure className="space-y-2 text-center text-gray-500 text-xs">
+<figure className="space-y-2 text-center text-xs text-gray-500">
   <img src="/images/building-the-sandbox-design-system/research-development.webp" alt="Photo by Mohammad Rahmani on Unsplash" />
   <figcaption>Photo by Mohammad Rahmani on Unsplash</figcaption>
 </figure>
@@ -96,7 +96,7 @@ Release notes make it easy to track changes between versions. By incrementing
 the major version for breaking changes, we ensure existing clients don't break
 when using older builds.
 
-<figure className="space-y-2 text-center text-gray-500 text-xs">
+<figure className="space-y-2 text-center text-xs text-gray-500">
   <img src="/images/building-the-sandbox-design-system/release-notes.webp" alt="Sandbox UI Release Notes" />
   <figcaption>Sandbox UI Release Notes</figcaption>
 </figure>

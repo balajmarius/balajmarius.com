@@ -18,7 +18,7 @@ For years, I told myself I would fix this. Nothing elaborate, nothing worthy
 of a startup idea. A spreadsheet would have been enough. I never did it, not
 because it was hard, but because it was tedious.
 
-<figure className="space-y-2 text-center text-gray-500 text-xs">
+<figure className="space-y-2 text-center text-xs text-gray-500">
   <img src="/images/vibe-coding-a-bookshelf-with-claude-code/part-of-my-personal-library.webp" alt="Part of my personal library" />
   <figcaption>Part of my personal library</figcaption>
 </figure>
@@ -156,7 +156,7 @@ Claude for an animation, and it came back with a scroll based tilt using
 It was close, but wrong. The movement snapped instead of flowing. I did not
 know why, I just knew it felt off. That was enough.
 
-<figure className="space-y-2 text-center text-gray-500 text-xs">
+<figure className="space-y-2 text-center text-xs text-gray-500">
   <video src="/images/vibe-coding-a-bookshelf-with-claude-code/scroll-animation.webm" autoPlay loop muted playsInline />
   <figcaption>Scroll-based tilt animation</figcaption>
 </figure>

@@ -72,26 +72,26 @@ const About = () => {
     <Section id="about">
       <div className="space-y-8">
         <Typography variant="h1">
-          <span className="block animate-content-entrance backface-hidden text-pretty">
+          <span className="block animate-content-entrance text-pretty backface-hidden">
             {t.rich("about.title", renderers)}
           </span>
-          <span className="block animate-content-entrance backface-hidden text-pretty animation-delay-50">
+          <span className="block animate-content-entrance text-pretty animation-delay-50 backface-hidden">
             {t.rich("about.subtitle", renderers)}
           </span>
         </Typography>
 
         <div className="space-y-4 text-pretty">
-          <div className="animate-content-entrance backface-hidden animation-delay-100">
+          <div className="animate-content-entrance animation-delay-100 backface-hidden">
             <Typography variant="body1">
               {t.rich("about.description.0", renderers)}
             </Typography>
           </div>
-          <div className="animate-content-entrance backface-hidden animation-delay-150">
+          <div className="animate-content-entrance animation-delay-150 backface-hidden">
             <Typography variant="body1">
               {t.rich("about.description.1", renderers)}
             </Typography>
           </div>
-          <div className="animate-content-entrance backface-hidden animation-delay-200">
+          <div className="animate-content-entrance animation-delay-200 backface-hidden">
             <Typography variant="body1">
               {t.rich("about.description.2", renderers)}
             </Typography>

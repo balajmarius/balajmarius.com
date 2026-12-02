@@ -25,18 +25,18 @@ const Footer = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
       <footer
         id="contact"
         ref={ref}
-        className="py-16 bg-blue-500 text-blue-100 selection:bg-blue-100 selection:text-blue-500"
+        className="bg-blue-500 py-16 text-blue-100 selection:bg-blue-100 selection:text-blue-500"
         {...props}
       >
         <div className="mx-auto w-full max-w-xl space-y-24 px-6 sm:px-0">
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-16 sm:gap-6">
+          <div className="grid grid-cols-1 gap-16 sm:grid-cols-12 sm:gap-6">
             <div className="col-span-1 sm:col-span-3">
               <Typography variant="subtitle1" color="inherit">
                 {t("footer.contact")}
               </Typography>
             </div>
 
-            <div className="col-span-1 sm:col-span-9 space-y-3">
+            <div className="col-span-1 space-y-3 sm:col-span-9">
               {socials.map((social) => (
                 <FooterListItem key={social.label} {...social} />
               ))}
@@ -47,7 +47,7 @@ const Footer = forwardRef<HTMLElement, HTMLAttributes<HTMLElement>>(
             <Typography variant="body1" color="inherit">
               {t.rich("footer.quote", {
                 serif: (chunks: ReactNode) => (
-                  <span className="font-serif italic text-white">{chunks}</span>
+                  <span className="font-serif text-white italic">{chunks}</span>
                 ),
               })}
             </Typography>

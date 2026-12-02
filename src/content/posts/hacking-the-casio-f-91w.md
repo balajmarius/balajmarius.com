@@ -52,7 +52,7 @@ Once the clips were free, I lifted off the cover and took out the board. With bo
 
 I pressed down on the little tab, lifted and slid the LCD out, then removed the paper behind it to make room for the print. When you look at the LCD from the front, the three small dots on the left help you remember which way it goes back in.
 
-<figure id="casio-lcd-holder" className="space-y-2 text-center text-gray-500 text-xs">
+<figure id="casio-lcd-holder" className="space-y-2 text-center text-xs text-gray-500">
   <Artifact
     name="casio-lcd-holder"
     title="Rear and front of the Casio F-91W LCD holder"
@@ -92,7 +92,7 @@ When I checked the watch, parts of a few digits were missing, and I thought I’
 
 I took the back off again and left the battery in place. I held one tip of my metal tweezers against the contact inside the hole marked `AC` and the other against the upper-right clip on the battery holder for about two seconds. The missing segments came back, and the watch reset to its default time.
 
-<figure id="casio-ac-reset" className="space-y-2 text-center text-gray-500 text-xs">
+<figure id="casio-ac-reset" className="space-y-2 text-center text-xs text-gray-500">
   <Artifact
     name="casio-ac-reset"
     title="Casio F-91W AC reset"

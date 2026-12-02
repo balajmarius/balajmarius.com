@@ -10,7 +10,7 @@ learned about him, the more curious I became. He wasn't a professor or an
 academic. In fact, he was a self-taught philosopher who spent most of his life
 working odd jobs (and somehow I related to him).
 
-<figure className="space-y-2 text-center text-gray-500 text-xs">
+<figure className="space-y-2 text-center text-xs text-gray-500">
   <img src="/images/the-true-believer/crowd.webp" alt="Photo by Adi Goldstein on Unsplash" />
   <figcaption>Photo by Adi Goldstein on Unsplash</figcaption>
 </figure>

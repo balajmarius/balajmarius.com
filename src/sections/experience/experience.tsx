@@ -33,12 +33,12 @@ const Experience = () => {
 
   return (
     <Section id="experience">
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-16 sm:gap-6 animate-content-entrance backface-hidden animation-delay-250">
+      <div className="grid animate-content-entrance grid-cols-1 gap-16 animation-delay-250 backface-hidden sm:grid-cols-12 sm:gap-6">
         <div className="col-span-1 sm:col-span-3">
           <Typography variant="subtitle1">{t("experience.title")}</Typography>
         </div>
 
-        <div className="col-span-1 sm:col-span-9 space-y-6">
+        <div className="col-span-1 space-y-6 sm:col-span-9">
           {jobs.map((job) => (
             <ExperienceListItem
               key={job.title}

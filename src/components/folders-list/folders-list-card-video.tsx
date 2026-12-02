@@ -20,8 +20,8 @@ const FoldersListCardVideo = ({ title, url }: FoldersListCardVideoProps) => {
     <div className="overflow-hidden drop-shadow-2xl">
       <SvgIconTopCap size="inherit" className="w-full text-gray-300" />
 
-      <div className="flex flex-col gap-3 bg-gray-300 px-6 py-3 -mt-px">
-        <div className="flex items-center justify-center rounded-sm bg-blue-500 size-6">
+      <div className="-mt-px flex flex-col gap-3 bg-gray-300 px-6 py-3">
+        <div className="flex size-6 items-center justify-center rounded-sm bg-blue-500">
           <SvgIconVideo size="small" className="text-gray-300" />
         </div>
         <Typography variant="subtitle1">{title}</Typography>
@@ -29,10 +29,10 @@ const FoldersListCardVideo = ({ title, url }: FoldersListCardVideoProps) => {
 
       <SvgIconMiddleCap
         size="inherit"
-        className="w-full text-gray-300 -mt-px"
+        className="-mt-px w-full text-gray-300"
       />
 
-      <div className="bg-gray-300 px-6 py-1 -my-px">
+      <div className="-my-px bg-gray-300 px-6 py-1">
         <Link href={url} target="_blank">
           {t("bookmarks.watchTheVideo")}
         </Link>

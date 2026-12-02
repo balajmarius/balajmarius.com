@@ -12,7 +12,7 @@ const BooksListStack = ({ books, animated }: BooksListStackProps) => {
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-1 max-w-2xl",
+        "flex max-w-2xl flex-col items-center gap-1",
         animated ? "px-6 sm:px-12" : undefined
       )}
     >

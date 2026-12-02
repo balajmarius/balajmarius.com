@@ -18,7 +18,7 @@ const NotFound = () => {
         <Typography variant="h1" display="block">
           {t.rich("error404.doesNotExist", {
             serif: (chunks: ReactNode) => (
-              <span className="font-serif italic text-blue-500">{chunks}</span>
+              <span className="font-serif text-blue-500 italic">{chunks}</span>
             ),
           })}
         </Typography>

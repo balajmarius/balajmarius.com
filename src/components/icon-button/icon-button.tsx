@@ -9,7 +9,7 @@ const IconButton = ({ children, className, ...props }: IconButtonProps) => {
   return (
     <span
       className={twMerge(
-        "flex items-center justify-center rounded-full px-1 py-1 bg-white cursor-pointer",
+        "flex cursor-pointer items-center justify-center rounded-full bg-white px-1 py-1",
         className
       )}
       {...props}

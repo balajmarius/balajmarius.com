@@ -84,7 +84,7 @@ const renderers = {
   ),
   table: (props: ComponentProps<"table">) => (
     <table
-      className="w-full border-collapse text-left max-md:table-fixed max-md:hyphens-auto max-md:wrap-break-word xl:min-w-4xl"
+      className="w-full border-collapse text-left max-md:table-fixed max-md:wrap-break-word max-md:hyphens-auto xl:min-w-4xl"
       {...props}
     />
   ),
@@ -95,7 +95,7 @@ const renderers = {
     <tr className="border-b border-gray-100 align-top" {...props} />
   ),
   th: (props: ComponentProps<"th">) => (
-    <th className="pt-4 pb-3 px-3 font-serif font-normal italic" {...props} />
+    <th className="px-3 pt-4 pb-3 font-serif font-normal italic" {...props} />
   ),
   td: (props: ComponentProps<"td">) => <td className="p-3" {...props} />,
   hr: (props: ComponentProps<"hr">) => (

@@ -38,7 +38,7 @@ const PostContent = ({
         <Typography variant="h1" display="block">
           {title}
           {author ? (
-            <span className="font-serif italic text-blue-500">
+            <span className="font-serif text-blue-500 italic">
               {t("common.author", { author })}
             </span>
           ) : null}

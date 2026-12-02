@@ -26,7 +26,7 @@ const BookmarksPage = async () => {
 
   const renderers = {
     serif: (chunks: ReactNode) => (
-      <span className="font-serif italic text-blue-500">{chunks}</span>
+      <span className="font-serif text-blue-500 italic">{chunks}</span>
     ),
   };
 

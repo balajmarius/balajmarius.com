@@ -145,7 +145,7 @@ const CommitsListItem = ({
   return (
     <>
       <motion.g
-        className="pointer-events-none transform-fill origin-center"
+        className="pointer-events-none origin-center transform-fill"
         style={{
           x: animatedX,
           y: animatedY,

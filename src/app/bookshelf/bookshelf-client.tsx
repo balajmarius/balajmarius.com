@@ -40,7 +40,7 @@ const BookshelfContent = ({ books }: BookshelfContentProps) => {
 
   const renderers = {
     serif: (chunks: ReactNode) => (
-      <span className="font-serif italic text-blue-500">{chunks}</span>
+      <span className="font-serif text-blue-500 italic">{chunks}</span>
     ),
     url: (chunks: ReactNode) => (
       <Link href="#contact" className="text-blue-500">
@@ -77,7 +77,7 @@ const BookshelfContent = ({ books }: BookshelfContentProps) => {
               {t("bookshelf.booksOnMyShelf", { count: books.length })}
             </Typography>
 
-            <div className="flex items-center gap-1 p-1 rounded-lg bg-gray-400/40 backdrop-blur">
+            <div className="flex items-center gap-1 rounded-lg bg-gray-400/40 p-1 backdrop-blur">
               {options.map((option) => (
                 <Button
                   key={option.variant}

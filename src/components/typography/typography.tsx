@@ -39,13 +39,13 @@ const typographyVariantMapping = {
 
 const typographyVariantClassNames: TypographyVariantMapping = {
   h1: "text-3xl leading-12",
-  h2: "text-2xl leading-8 italic font-serif",
-  subtitle1: "text-base leading-6 italic font-serif",
+  h2: "font-serif text-2xl leading-8 italic",
+  subtitle1: "font-serif text-base leading-6 italic",
   subtitle2: "text-base leading-6",
   body1: "text-base leading-6",
   body2: "text-sm leading-5",
-  overline: "text-sm leading-5 italic font-serif",
-  caption: "text-xs leading-4 italic font-serif",
+  overline: "font-serif text-sm leading-5 italic",
+  caption: "font-serif text-xs leading-4 italic",
   small: "text-xs leading-4",
 };
 

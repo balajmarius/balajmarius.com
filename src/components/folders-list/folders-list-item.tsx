@@ -83,13 +83,13 @@ const FoldersListItem = ({
   return (
     <div
       className={cn(
-        "relative w-full bg-gray-200 rounded-tr-2xl md:rounded-tr-3xl",
+        "relative w-full rounded-tr-2xl bg-gray-200 md:rounded-tr-3xl",
         open
-          ? "p-8 border-t-transparent xl:p-12"
-          : "-mt-8 p-16 border-t border-blue-500 cursor-pointer first:mt-0 last:p-24",
+          ? "border-t-transparent p-8 xl:p-12"
+          : "-mt-8 cursor-pointer border-t border-blue-500 p-16 first:mt-0 last:p-24",
         open
           ? "transition-none"
-          : "transform-gpu transition-transform duration-300 ease-in-out hover:-translate-y-16 before:absolute before:inset-x-0 before:top-32 before:-bottom-16 before:z-20 before:bg-gray-200"
+          : "transform-gpu transition-transform duration-300 ease-in-out before:absolute before:inset-x-0 before:top-32 before:-bottom-16 before:z-20 before:bg-gray-200 hover:-translate-y-16"
       )}
       style={{
         zIndex: folderIndex,
@@ -101,11 +101,11 @@ const FoldersListItem = ({
       {closed ? (
         <motion.div
           {...foldersListAnimation.overlay(value)}
-          className="absolute inset-x-0 top-16 bottom-0 z-20 py-16 bg-gray-200 rounded-t-2xl pointer-events-none md:rounded-t-3xl"
+          className="pointer-events-none absolute inset-x-0 top-16 bottom-0 z-20 rounded-t-2xl bg-gray-200 py-16 md:rounded-t-3xl"
         >
           <motion.div
             {...foldersListAnimation.overlayBorder(value)}
-            className="absolute inset-0 border-t border-blue-500 rounded-t-2xl md:rounded-t-3xl"
+            className="absolute inset-0 rounded-t-2xl border-t border-blue-500 md:rounded-t-3xl"
           />
         </motion.div>
       ) : null}
@@ -120,7 +120,7 @@ const FoldersListItem = ({
       {closed ? (
         <motion.div
           {...foldersListAnimation.preview.container(value)}
-          className="absolute top-0 left-1/2 z-10 hidden w-full max-w-2xl -translate-y-24 -translate-x-1/2 md:flex"
+          className="absolute top-0 left-1/2 z-10 hidden w-full max-w-2xl -translate-x-1/2 -translate-y-24 md:flex"
         >
           {previews.map((link, index) => {
             const type = domainKind[link.domain] ?? "article";
@@ -128,7 +128,7 @@ const FoldersListItem = ({
             return (
               <motion.div
                 key={link.id}
-                className="flex-1 pointer-events-none"
+                className="pointer-events-none flex-1"
                 variants={foldersListAnimation.preview.item.variants}
                 custom={foldersListAnimation.preview.custom(folderIndex, index)}
               >

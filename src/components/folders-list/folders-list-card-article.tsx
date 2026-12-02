@@ -31,7 +31,7 @@ const FoldersListCardArticle = ({
   return (
     <div
       className={cn(
-        "flex flex-col overflow-clip p-6 bg-gray-300 rounded-xs shadow-2xl shadow-blue-950/20",
+        "flex flex-col overflow-clip rounded-xs bg-gray-300 p-6 shadow-2xl shadow-blue-950/20",
         summary ? "gap-4" : "gap-3"
       )}
     >
@@ -42,7 +42,7 @@ const FoldersListCardArticle = ({
           width={FOLDERS_CARD_FAVICON_SIZE}
           height={FOLDERS_CARD_FAVICON_SIZE}
           loading="lazy"
-          className="shrink-0 size-4 object-contain"
+          className="size-4 shrink-0 object-contain"
         />
 
         <Typography variant="body2" color="muted">

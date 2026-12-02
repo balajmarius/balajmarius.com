@@ -58,7 +58,7 @@ const BooksListStackItem = ({
   return (
     <motion.div
       ref={ref}
-      className="flex items-center justify-between gap-8 max-w-full px-8 py-3 rounded-sm content-auto"
+      className="flex max-w-full items-center justify-between gap-8 rounded-sm px-8 py-3 content-auto"
       style={{
         color,
         backgroundColor,

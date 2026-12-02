@@ -33,7 +33,7 @@ const FoldersListItemTab = ({
         open ? "inset-x-0" : "left-0"
       )}
     >
-      <div className="relative isolate flex items-center gap-3 h-11 w-48 px-4 select-none md:gap-4 md:h-14 md:w-60 md:px-6">
+      <div className="relative isolate flex h-11 w-48 items-center gap-3 px-4 select-none md:h-14 md:w-60 md:gap-4 md:px-6">
         <SvgIconFolderTab
           size="inherit"
           className={cn(

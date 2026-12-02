@@ -87,7 +87,7 @@ const Commits = () => {
       <div className="space-y-3">
         <div
           className={cn(
-            "max-sm:relative max-sm:isolate sm:before:hidden sm:after:hidden",
+            "-mx-3 flow-root max-sm:relative max-sm:isolate sm:before:hidden sm:after:hidden",
             "before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:z-10 before:w-12",
             "before:bg-linear-to-r before:from-white before:to-transparent before:opacity-0 before:transition-opacity before:duration-300 before:ease-in-out",
             "after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-10 after:w-12",
@@ -98,9 +98,12 @@ const Commits = () => {
           <div
             ref={calendarRef}
             onScroll={handleScrollClassName}
-            className="w-full max-w-full max-sm:overflow-x-auto max-sm:scrollbar-w-none sm:w-fit"
+            className="-my-3 w-full max-w-full max-sm:overflow-x-auto max-sm:scrollbar-w-none sm:w-fit"
           >
-            <div ref={contentRef} className="max-sm:w-max max-sm:pt-0.5">
+            <div
+              ref={contentRef}
+              className="max-sm:w-max max-sm:pt-0.5 [&_svg]:m-3"
+            >
               <GithubCalendar
                 hideTotalCount
                 hideMonthLabels

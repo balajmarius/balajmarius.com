@@ -44,7 +44,7 @@ const PostListItem = ({
     <Link
       href={`/writings/${slug}`}
       className={cn(
-        "group flex flex-col sm:flex-row gap-1.5 sm:justify-between py-3 transition-opacity ease-in-out",
+        "group flex flex-col gap-1.5 py-3 transition-opacity ease-in-out sm:flex-row sm:justify-between",
         active ? "opacity-100" : "opacity-50"
       )}
       onMouseEnter={onMouseEnter}

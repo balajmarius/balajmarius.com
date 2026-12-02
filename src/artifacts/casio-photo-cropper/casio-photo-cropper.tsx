@@ -16,7 +16,7 @@ import defaultPhoto from "@/artifacts/casio-photo-cropper/golden-gate-asce.webp"
 import styles from "@/artifacts/casio-photo-cropper/styles.module.css";
 
 const actionButtonClassName =
-  "group flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-sm px-3 py-2 ease-in";
+  "group flex cursor-pointer items-center gap-1.5 rounded-sm px-3 py-2 whitespace-nowrap ease-in";
 
 const loadPhoto = async (source: string) => {
   const photo = new Image();
