@@ -1,6 +1,6 @@
 ---
 title: Hacking the Casio F-91W
-label: Projects
+label: Build
 createdAt: Nov 30, 2026
 ---
 

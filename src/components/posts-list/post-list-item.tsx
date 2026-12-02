@@ -16,7 +16,7 @@ const chipColorLabel: ChipColorLabelMapping = {
   LLMs: "success",
   Dev: "primary",
   TIL: "secondary",
-  Projects: "orange",
+  Build: "orange",
 };
 
 type PostListItemProps = {
