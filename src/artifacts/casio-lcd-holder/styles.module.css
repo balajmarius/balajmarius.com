@@ -83,7 +83,6 @@
   border-radius: 8px;
 }
 
-.tapMarker,
 .tabRipple {
   position: absolute;
   inset: 0;
@@ -91,21 +90,11 @@
   height: 12px;
   margin: auto;
   border-radius: 50%;
+  background: rgb(255 255 255 / 55%);
   pointer-events: none;
 }
 
-.tapMarker {
-  border: 1.5px solid white;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 45%);
-}
-
-.tabRipple {
-  background: rgb(255 255 255 / 55%);
-}
-
-.tabHandle:active .tapMarker,
-.tabHandle:active .tabRipple,
-.screenHandle[data-dragging] .tapMarker {
+.tabHandle:active .tabRipple {
   visibility: hidden;
 }
 
@@ -116,11 +105,6 @@
 
 .screenHandle[data-dragging] {
   cursor: grabbing;
-}
-
-.screenHandle .tapMarker {
-  inset-block-start: auto;
-  inset-block-end: 4px;
 }
 
 .screenHandle:disabled {

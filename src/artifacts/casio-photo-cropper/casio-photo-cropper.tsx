@@ -4,10 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
 import { SvgIcon } from "@/components/svg-icon";
-import {
-  CropAdjustments,
-  CropPreview,
-} from "@/artifacts/casio-photo-cropper/crop-preview";
+import { CropPreview } from "@/artifacts/casio-photo-cropper/crop-preview";
 import { createA4PhotoPdf } from "@/artifacts/casio-photo-cropper/a4-pdf";
 import {
   cropPhotoToJpeg,
@@ -156,7 +153,6 @@ const CasioPhotoCropper = () => {
           onPlacementChange={setPlacement}
           onOpacityChange={setOpacity}
         />
-        <CropAdjustments onPlacementChange={setPlacement} />
         <div className={styles.actions}>
           <input
             ref={input}

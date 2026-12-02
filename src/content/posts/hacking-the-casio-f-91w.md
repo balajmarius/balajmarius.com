@@ -61,7 +61,7 @@ I pressed down on the little tab, lifted and slid the LCD out, then removed the 
     aria-describedby="casio-lcd-holder-caption"
   />
   <figcaption id="casio-lcd-holder-caption">
-    Tap or pull down the rear tab, then tap or drag the LCD to slide it out.
+    Pull down the rear retaining tab, then move the LCD within the front photo.
   </figcaption>
 </figure>
 
@@ -101,9 +101,7 @@ I took the back off again and left the battery in place. I held one tip of my me
     aria-describedby="casio-ac-reset-caption"
   />
   <figcaption id="casio-ac-reset-caption">
-    Bridge the two contacts to reset the LCD.<br />
-    Either end of the cable can go to either contact.<br />
-    Tap or drag each cable end.
+    Tap the cable ends or drag one to each contact to reset the LCD.
   </figcaption>
 </figure>
 
