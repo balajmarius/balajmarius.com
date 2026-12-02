@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 
 import { SvgIcon } from "@/components/svg-icon";
-import { CropPreview } from "@/artifacts/casio-photo-cropper/crop-preview";
+import {
+  CropAdjustments,
+  CropPreview,
+} from "@/artifacts/casio-photo-cropper/crop-preview";
 import { createA4PhotoPdf } from "@/artifacts/casio-photo-cropper/a4-pdf";
 import {
   cropPhotoToJpeg,
@@ -57,7 +60,7 @@ const CasioPhotoCropper = () => {
     );
     return movePhoto(zoomPhoto(framing, 1.08), 3, -10);
   });
-  const [opacity, setOpacity] = useState(100);
+  const [opacity, setOpacity] = useState(70);
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState("");
   const mirrored = photoUrl === defaultPhoto.src;
@@ -153,6 +156,7 @@ const CasioPhotoCropper = () => {
           onPlacementChange={setPlacement}
           onOpacityChange={setOpacity}
         />
+        <CropAdjustments onPlacementChange={setPlacement} />
         <div className={styles.actions}>
           <input
             ref={input}

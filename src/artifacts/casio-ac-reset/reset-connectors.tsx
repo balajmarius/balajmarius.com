@@ -12,8 +12,8 @@ const acResetRippleAnimation = {
     duration: 0.9,
     times: [0, 0.38, 1],
     ease: [0.33, 1, 0.68, 1] as const,
-    repeat: Infinity,
-    repeatDelay: 1.4,
+    repeat: 1,
+    repeatDelay: 0.6,
   },
 };
 

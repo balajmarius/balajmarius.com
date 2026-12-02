@@ -117,6 +117,56 @@
   font-size: 13px;
 }
 
+.adjustments {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.adjustmentGroup {
+  display: flex;
+}
+
+.adjustmentGroup > button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--color-gray-100);
+  background: white;
+  color: var(--color-gray-600);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.adjustmentGroup > button + button {
+  border-inline-start: 0;
+}
+
+.adjustmentGroup > button:first-child {
+  border-start-start-radius: 2px;
+  border-end-start-radius: 2px;
+}
+
+.adjustmentGroup > button:last-child {
+  border-start-end-radius: 2px;
+  border-end-end-radius: 2px;
+}
+
+.adjustmentGroup > button:active {
+  background: var(--color-gray-200);
+}
+
+@media (hover: hover) {
+  .adjustmentGroup > button:hover {
+    background: var(--color-gray-200);
+    color: var(--color-blue-500);
+  }
+}
+
 .actions {
   position: relative;
   z-index: 1;
@@ -142,9 +192,14 @@
 }
 
 .actions > button:focus-visible,
+.adjustmentGroup > button:focus-visible,
 .opacityRail:has(input:focus-visible) {
   outline: 2px solid #0e63ff;
   outline-offset: 3px;
+}
+
+.adjustmentGroup > button:focus-visible {
+  position: relative;
 }
 
 @media (forced-colors: active) {

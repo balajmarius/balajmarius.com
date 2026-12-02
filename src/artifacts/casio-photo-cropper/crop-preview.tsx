@@ -11,6 +11,7 @@ import type {
   Point,
 } from "@/artifacts/casio-photo-cropper/photo-crop";
 
+import { SvgIcon } from "@/components/svg-icon";
 import { LcdOverlay } from "@/artifacts/casio-photo-cropper/lcd-overlay";
 import {
   handleHitSize,
@@ -31,11 +32,13 @@ const corners = [
   [0, 1],
 ] as const;
 const arrowMovement = {
-  ArrowLeft: [-8, 0],
-  ArrowRight: [8, 0],
-  ArrowUp: [0, -8],
-  ArrowDown: [0, 8],
+  ArrowLeft: { label: "Move photo left", x: -8, y: 0, rotation: 180 },
+  ArrowUp: { label: "Move photo up", x: 0, y: -8, rotation: -90 },
+  ArrowDown: { label: "Move photo down", x: 0, y: 8, rotation: 90 },
+  ArrowRight: { label: "Move photo right", x: 8, y: 0, rotation: 0 },
 } as const;
+const zoomInFactor = 1.125;
+const zoomOutFactor = 1 / zoomInFactor;
 
 type Corner = (typeof corners)[number];
 type PhotoGesture = {
@@ -72,6 +75,71 @@ type CropPreviewProps = {
   onPlacementChange: Dispatch<SetStateAction<PhotoPlacement>>;
   onOpacityChange: (opacity: number) => void;
 };
+
+export const CropAdjustments = ({
+  onPlacementChange,
+}: Pick<CropPreviewProps, "onPlacementChange">) => (
+  <div className={styles.adjustments}>
+    <div
+      className={styles.adjustmentGroup}
+      role="group"
+      aria-label="Move photo"
+    >
+      {Object.values(arrowMovement).map(({ label, x, y, rotation }) => (
+        <button
+          key={label}
+          type="button"
+          aria-label={label}
+          onClick={() =>
+            onPlacementChange((current) => movePhoto(current, x, y))
+          }
+        >
+          <SvgIcon size="small" fill="none" aria-hidden="true">
+            <path
+              d="M3 8h10m-4-4 4 4-4 4"
+              transform={`rotate(${rotation} 8 8)`}
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </SvgIcon>
+        </button>
+      ))}
+    </div>
+    <div
+      className={styles.adjustmentGroup}
+      role="group"
+      aria-label="Zoom photo"
+    >
+      {[
+        { label: "Zoom out", factor: zoomOutFactor, mark: "M4.5 6.5h4" },
+        { label: "Zoom in", factor: zoomInFactor, mark: "M4.5 6.5h4m-2-2v4" },
+      ].map(({ label, factor, mark }) => (
+        <button
+          key={label}
+          type="button"
+          aria-label={label}
+          onClick={() =>
+            onPlacementChange((current) => zoomPhoto(current, factor))
+          }
+        >
+          <SvgIcon
+            size="small"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="6.5" cy="6.5" r="4.25" />
+            <path d={`M9.5 9.5 13 13 ${mark}`} />
+          </SvgIcon>
+        </button>
+      ))}
+    </div>
+  </div>
+);
 
 export const CropPreview = ({
   photoUrl,
@@ -273,13 +341,15 @@ export const CropPreview = ({
     const movement = arrowMovement[event.key as keyof typeof arrowMovement];
     if (movement) {
       event.preventDefault();
-      onPlacementChange(movePhoto(placement, movement[0], movement[1]));
+      onPlacementChange((current) =>
+        movePhoto(current, movement.x, movement.y)
+      );
     }
 
     if (event.key === "+" || event.key === "=" || event.key === "-") {
       event.preventDefault();
-      onPlacementChange(
-        zoomPhoto(placement, event.key === "-" ? 1 / 1.125 : 1.125)
+      onPlacementChange((current) =>
+        zoomPhoto(current, event.key === "-" ? zoomOutFactor : zoomInFactor)
       );
     }
   };

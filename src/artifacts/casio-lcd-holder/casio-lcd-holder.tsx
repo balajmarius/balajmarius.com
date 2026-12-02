@@ -5,6 +5,7 @@ import type { KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import {
   animate,
   motion,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useTransform,
@@ -52,7 +53,7 @@ const tabRippleAnimation = {
     ...settleTransition,
     duration: 0.9,
     times: [0, 0.18, 0.48, 1],
-    repeat: Infinity,
+    repeat: 1,
     repeatDelay: 1.4,
   },
 };
@@ -107,6 +108,7 @@ const CasioLcdHolder = () => {
   const tabButton = useRef<HTMLButtonElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const draggedControl = useRef<Control | null>(null);
+  const tabInView = useInView(rearFrame, { amount: 0.5, once: true });
   const tabProgress = useMotionValue(0);
   const detachedLift = useMotionValue<number | null>(null);
   const screenRelease = useTransform(() => {
@@ -345,14 +347,14 @@ const CasioLcdHolder = () => {
     if (control === "tab") {
       const isReleased = releasedRef.current;
       settleTab(!isReleased, keyboard || isReleased);
-    } else if (keyboard) {
-      if (detachedLift.get() !== null) {
-        seatScreen(false);
+    } else if (detachedLift.get() !== null) {
+      seatScreen(!keyboard);
+      if (keyboard) {
         tabButton.current?.focus({ preventScroll: true });
-      } else {
-        placeScreen({ x: 0, y: limits.bottom });
-        markScreenMoved(false);
       }
+    } else {
+      placeScreen({ x: 0, y: limits.bottom }, !keyboard);
+      markScreenMoved(!keyboard);
     }
   };
 
@@ -395,16 +397,14 @@ const CasioLcdHolder = () => {
           onClick={(event) => activate(event, "tab")}
         >
           {!released && (
+            <span aria-hidden="true" className={styles.tapMarker} />
+          )}
+          {tabInView && !reducedMotion && (
             <motion.span
               aria-hidden="true"
               className={styles.tabRipple}
-              {...(reducedMotion
-                ? {
-                    initial: false,
-                    animate: { opacity: 0.86, transform: "scale(1.65)" },
-                    transition: { duration: 0 },
-                  }
-                : tabRippleAnimation)}
+              hidden={released}
+              {...tabRippleAnimation}
             />
           )}
         </button>
@@ -440,11 +440,13 @@ const CasioLcdHolder = () => {
           onLostPointerCapture={finishDrag}
           onClick={(event) => activate(event, "screen")}
           onKeyDown={moveScreenByKey}
-        />
+        >
+          <span aria-hidden="true" className={styles.tapMarker} />
+        </motion.button>
       </div>
       <span id="casio-lcd-holder-keyboard-help" className="sr-only">
-        Use the arrow keys to move the LCD. Press Enter to slide it down or
-        return it to the holder.
+        Use the arrow keys to move the LCD. Press Enter or Space to slide it
+        down or return it to the holder.
       </span>
       <span className="sr-only" role="status">
         {released &&

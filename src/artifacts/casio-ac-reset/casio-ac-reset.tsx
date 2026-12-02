@@ -62,9 +62,12 @@ type WireGesture = {
   start: Point;
   grabOffset: Point;
   attached: ContactId | null;
+  startedOnLanding: boolean;
+  moved: boolean;
   excludedContact?: ContactId;
 };
 type Drag = { id: WireId; tip: Point; contact?: ContactId };
+type ResetState = "initial" | "ready" | "complete";
 
 const disconnected: Connections = { upper: null, lower: null };
 
@@ -161,31 +164,36 @@ const compactWireRoute = ({ id, start }: Wire, tip: Point): Point[] => {
 const CasioAcReset = () => {
   const stage = useRef<SVGSVGElement>(null);
   const gesture = useRef<WireGesture | null>(null);
-  const snappedWire = useRef<WireId | null>(null);
+  const suppressClick = useRef<WireId | null>(null);
   const landingAnimations = useRef<
     Partial<Record<WireId, ReturnType<typeof animate>>>
   >({});
   const [connections, setConnections] = useState(disconnected);
   const [drag, setDrag] = useState<Drag | null>(null);
-  const [hasDragged, setHasDragged] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const [landingTips, setLandingTips] = useState<
     Partial<Record<WireId, Point>>
   >({});
-  const [booted, setBooted] = useState(false);
-  const isInView = useInView(stage);
+  const [resetState, setResetState] = useState<ResetState>("initial");
+  const isInView = useInView(stage, { once: true });
   const reducedMotion = useReducedMotion();
   const compact = useMediaQuery("(width < 40rem)", {
     initializeWithValue: false,
   });
   const scene = compact ? compactScene : desktopScene;
   const routeWire = compact ? compactWireRoute : wireRoute;
-  const showDragHint = isInView && !reducedMotion && !hasDragged;
+  const showDragHint = isInView && !reducedMotion && !hasInteracted;
   const connected =
     connections.upper !== null &&
     connections.lower !== null &&
     !landingTips.upper &&
     !landingTips.lower;
-  const phase = booted ? "boot" : connected ? "off" : "initial";
+  const resetting = connected && resetState !== "complete";
+  const phase = resetting
+    ? "off"
+    : resetState === "initial"
+      ? "initial"
+      : "boot";
 
   useEffect(() => {
     const animations = landingAnimations.current;
@@ -195,12 +203,15 @@ const CasioAcReset = () => {
   }, []);
 
   useEffect(() => {
-    if (!connected || booted) {
+    if (!resetting) {
       return;
     }
-    const timer = window.setTimeout(() => setBooted(true), resetDelay);
+    const timer = window.setTimeout(
+      () => setResetState("complete"),
+      resetDelay
+    );
     return () => window.clearTimeout(timer);
-  }, [booted, connected]);
+  }, [resetting]);
 
   const nearbyContact = (
     point: Point,
@@ -228,14 +239,14 @@ const CasioAcReset = () => {
     if (!transform) {
       return null;
     }
+    const scale = Math.hypot(transform.a, transform.b);
+    const touch = event.pointerType === "touch";
     return {
       point: new DOMPoint(event.clientX, event.clientY).matrixTransform(
         transform.inverse()
       ),
-      radius:
-        event.pointerType === "touch"
-          ? touchMagnetRadius / Math.hypot(transform.a, transform.b)
-          : magnetRadius,
+      radius: touch ? touchMagnetRadius / scale : magnetRadius,
+      dragThreshold: (touch ? 8 : 4) / scale,
     };
   };
 
@@ -252,6 +263,11 @@ const CasioAcReset = () => {
     }
   };
 
+  const disconnectWire = (id: WireId) => {
+    setConnections((current) => ({ ...current, [id]: null }));
+    setResetState((current) => (current === "complete" ? "ready" : current));
+  };
+
   const startDrag = (
     event: PointerEvent<HTMLButtonElement>,
     wire: Wire,
@@ -261,7 +277,7 @@ const CasioAcReset = () => {
       return;
     }
 
-    snappedWire.current = null;
+    suppressClick.current = null;
     const input = toStage(event);
     if (!input) {
       return;
@@ -271,7 +287,7 @@ const CasioAcReset = () => {
     const landingTip = landingTips[wire.id];
     if (landingTip) {
       interruptLanding(wire.id);
-      setConnections((current) => ({ ...current, [wire.id]: null }));
+      disconnectWire(wire.id);
       setDrag({ id: wire.id, tip: landingTip });
     }
 
@@ -284,6 +300,8 @@ const CasioAcReset = () => {
           ? { x: tip.x - point.x, y: tip.y - point.y }
           : { x: 0, y: 0 },
       attached: landingTip ? null : connections[wire.id],
+      startedOnLanding: Boolean(landingTip),
+      moved: false,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -294,7 +312,6 @@ const CasioAcReset = () => {
   };
 
   const attachWire = (id: WireId, contact: ContactId, from: Point) => {
-    snappedWire.current = id;
     clearDrag();
     const target = contacts[contact];
     if (!reducedMotion && distance(from, target) >= minLandingDistance) {
@@ -324,14 +341,18 @@ const CasioAcReset = () => {
       return;
     }
     const { wire, start, grabOffset } = active;
-    const { radius } = input;
+    const { radius, dragThreshold } = input;
     const movement = distance(input.point, start);
     const point = {
       x: input.point.x + grabOffset.x,
       y: input.point.y + grabOffset.y,
     };
-    if (!drag && movement < 4) {
-      return;
+    if (!active.moved) {
+      if (movement < dragThreshold) {
+        return;
+      }
+      active.moved = true;
+      setHasInteracted(true);
     }
 
     if (active.attached) {
@@ -340,7 +361,7 @@ const CasioAcReset = () => {
       }
       active.excludedContact = active.attached;
       active.attached = null;
-      setConnections((current) => ({ ...current, [wire.id]: null }));
+      disconnectWire(wire.id);
     }
     if (
       active.excludedContact &&
@@ -358,9 +379,6 @@ const CasioAcReset = () => {
       tip = interpolatePoint(point, target, attraction);
     }
 
-    if (!hasDragged) {
-      setHasDragged(true);
-    }
     setDrag({
       id: wire.id,
       tip: {
@@ -374,6 +392,15 @@ const CasioAcReset = () => {
   const dropWire = (event: PointerEvent<HTMLButtonElement>) => {
     const active = gesture.current;
     if (!active || active.pointerId !== event.pointerId) {
+      return;
+    }
+
+    // Pointer capture can dispatch a click even after a drag finishes.
+    if (active.moved || active.startedOnLanding) {
+      suppressClick.current = active.wire.id;
+    }
+    if (!active.moved) {
+      clearDrag();
       return;
     }
 
@@ -402,7 +429,9 @@ const CasioAcReset = () => {
   };
 
   const cancelDrag = (event: PointerEvent<HTMLButtonElement>) => {
-    if (gesture.current?.pointerId === event.pointerId) {
+    const active = gesture.current;
+    if (active?.pointerId === event.pointerId) {
+      suppressClick.current = active.wire.id;
       clearDrag();
     }
   };
@@ -410,18 +439,23 @@ const CasioAcReset = () => {
   const toggleWire = (event: MouseEvent<HTMLButtonElement>, id: WireId) => {
     if (
       gesture.current ||
-      (event.detail !== 0 && (!connections[id] || snappedWire.current === id))
+      (event.detail !== 0 && suppressClick.current === id)
     ) {
       return;
     }
 
-    interruptLanding(id);
+    setHasInteracted(true);
+    if (connections[id]) {
+      interruptLanding(id);
+      disconnectWire(id);
+      return;
+    }
+
     setConnections((current) => ({
       ...current,
-      [id]: current[id]
-        ? null
-        : (contactIds.find((contact) => isContactAvailable(current, contact)) ??
-          null),
+      [id]:
+        contactIds.find((contact) => isContactAvailable(current, contact)) ??
+        null,
     }));
   };
 
@@ -510,7 +544,7 @@ const CasioAcReset = () => {
         );
       })}
       <span className="sr-only" role="status">
-        {phase !== "initial" && displayNames[phase]}
+        {connected ? displayNames[phase] : ""}
       </span>
     </div>
   );
