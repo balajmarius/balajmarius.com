@@ -119,10 +119,10 @@ export const commitsAnimation = {
     falloffExponent: 2,
   },
   wave: {
-    wavefrontFalloffDistance: 32,
+    wavefrontFalloffDistance: 24,
     originFalloffDistance: 650,
-    pushDistance: 8,
-    scaleIncrease: 0.4,
+    pushDistance: 5,
+    scaleIncrease: 0.28,
     minDirectionLength: 1,
   },
   limits: {
