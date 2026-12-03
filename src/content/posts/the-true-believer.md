@@ -11,7 +11,9 @@ academic. In fact, he was a self-taught philosopher who spent most of his life
 working odd jobs (and somehow I related to him).
 
 <figure className="space-y-2 text-center text-xs text-gray-500">
-  <img src="/images/the-true-believer/crowd.webp" alt="Photo by Adi Goldstein on Unsplash" />
+
+![Photo by Adi Goldstein on Unsplash](/images/the-true-believer/crowd.webp)
+
   <figcaption>Photo by Adi Goldstein on Unsplash</figcaption>
 </figure>
 

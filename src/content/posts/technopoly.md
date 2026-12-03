@@ -10,7 +10,9 @@ Neil Postman, and it really gave me a new perspective on technology and
 society.
 
 <figure className="space-y-2 text-center text-xs text-gray-500">
-  <img src="/images/technopoly/building.webp" alt="Photo by Mateusz Sieradzan-Sobolewski on Unsplash" />
+
+![Photo by Mateusz Sieradzan-Sobolewski on Unsplash](/images/technopoly/building.webp)
+
   <figcaption>Photo by Mateusz Sieradzan-Sobolewski on Unsplash</figcaption>
 </figure>
 

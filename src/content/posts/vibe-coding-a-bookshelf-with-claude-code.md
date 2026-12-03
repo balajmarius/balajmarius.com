@@ -19,7 +19,9 @@ of a startup idea. A spreadsheet would have been enough. I never did it, not
 because it was hard, but because it was tedious.
 
 <figure className="space-y-2 text-center text-xs text-gray-500">
-  <img src="/images/vibe-coding-a-bookshelf-with-claude-code/part-of-my-personal-library.webp" alt="Part of my personal library" />
+
+![Part of my personal library](/images/vibe-coding-a-bookshelf-with-claude-code/part-of-my-personal-library.webp)
+
   <figcaption>Part of my personal library</figcaption>
 </figure>
 

@@ -10,7 +10,9 @@ think about. It's a short text, but very sharp. And honestly, it made me see
 how often we deal with bullshit around us, and sometimes, even produce it.
 
 <figure className="space-y-2 text-center text-xs text-gray-500">
-  <img src="/images/on-bullshit/bull.webp" alt="Photo by Kajetan Sumila on Unsplash" />
+
+![Photo by Kajetan Sumila on Unsplash](/images/on-bullshit/bull.webp)
+
   <figcaption>Photo by Kajetan Sumila on Unsplash</figcaption>
 </figure>
 
