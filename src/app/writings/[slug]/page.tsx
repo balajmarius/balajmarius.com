@@ -72,7 +72,6 @@ const renderers = {
     <hr className="my-8 border-gray-100" {...props} />
   ),
   img: ({ className, ...props }: ComponentProps<"img">) => (
-    // oxlint-disable-next-line next/no-img-element -- Article MDX images can omit dimensions.
     <img {...props} className={cn("rounded-3xl", className)} />
   ),
 };

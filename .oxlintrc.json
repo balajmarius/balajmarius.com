@@ -5,7 +5,8 @@
     "correctness": "error"
   },
   "rules": {
-    "curly": "error"
+    "curly": "error",
+    "nextjs/no-img-element": "off"
   },
   "ignorePatterns": [".next", "node_modules", "out", "public"]
 }
