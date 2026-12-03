@@ -5,12 +5,12 @@ import type { ComponentProps } from "react";
 import { formatISO } from "date-fns/formatISO";
 import remarkGfm from "remark-gfm";
 
-import { Artifact } from "@/components/artifact";
-
 import { getPost, getPostSlugs } from "@/lib/posts";
 
 import { APP_URL } from "@/utils/const";
 import { cn, isNullOrUndefined } from "@/utils/helpers";
+
+import { Artifact } from "@/components/artifact";
 
 import PostContent from "@/app/writings/[slug]/writings-slug-client";
 
