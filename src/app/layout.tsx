@@ -10,8 +10,9 @@ import { getLocale, getMessages } from "next-intl/server";
 import copy from "@/copy/en-EN.json";
 
 import { cn } from "@/utils/helpers";
-import { APP_URL } from "@/utils/const";
 import { links } from "@/utils/links";
+
+import { APP_URL } from "@/utils/const";
 
 import { ScrollContainer } from "@/components/scroll-container";
 
