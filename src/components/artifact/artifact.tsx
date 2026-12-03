@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 
 import type { ArtifactProps } from "@/components/artifact/types";
 
-import { artifacts } from "@/artifacts/registry";
 import { cn } from "@/utils/helpers";
+import { artifacts } from "@/artifacts/registry";
 
 import { Typography } from "@/components/typography";
 
