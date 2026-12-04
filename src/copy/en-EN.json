@@ -53,8 +53,8 @@
   },
   "posts": {
     "title": "Writings",
-    "moreWritings": "More writings",
-    "backToWritings": "Back to writings",
+    "moreWritings": "All posts",
+    "backToWritings": "All posts",
     "sometimesIWrite": "Sometimes I <serif>write</serif>."
   },
   "stats": {
@@ -72,8 +72,8 @@
   },
   "bookshelf": {
     "title": "Bookshelf",
-    "moreBooks": "More books",
-    "onMyBookshelf": "On my <serif>Bookshelf</serif>",
+    "moreBooks": "View bookshelf",
+    "onMyBookshelf": "On my <serif>bookshelf</serif>",
     "personalCollectionOfBooks": "This is a personal collection of books I physically own. I'm always happy to exchange books or lend them out, feel free to <serif><url>reach out</url></serif>.",
     "booksOnMyShelf": "{count} books",
     "stack": "Stack",
@@ -85,11 +85,10 @@
     "personalCommonplaceBook": "A personal commonplace book of ideas, passages, and references.",
     "readArticle": "Read article",
     "watchTheVideo": "Watch the video",
-    "back": "Back",
-    "backToFolders": "Back to folders"
+    "backToFolders": "Folders"
   },
   "common": {
-    "backToHome": "Back to home",
+    "backToHome": "Home",
     "author": " - {author}",
     "loading": "Loading…"
   },

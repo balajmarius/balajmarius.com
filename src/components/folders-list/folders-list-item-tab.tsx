@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useMediaQuery } from "usehooks-ts";
 
 import { cn, leftPad } from "@/utils/helpers";
 import { FOLDERS_INDEX_OFFSET } from "@/utils/const";
@@ -24,7 +23,6 @@ const FoldersListItemTab = ({
   onClose,
 }: FoldersListItemTabProps) => {
   const t = useTranslations();
-  const lg = useMediaQuery("(min-width: 768px)");
 
   return (
     <div
@@ -57,7 +55,7 @@ const FoldersListItemTab = ({
       {open ? (
         <Button startIcon={<SvgIconBack size="small" />} onClick={onClose}>
           <Typography variant="body1" color="inherit">
-            {lg ? t("bookmarks.backToFolders") : t("bookmarks.back")}
+            {t("bookmarks.backToFolders")}
           </Typography>
         </Button>
       ) : null}
