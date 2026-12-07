@@ -68,7 +68,8 @@
     "workouts": "<serif>{count}</serif> workouts"
   },
   "error404": {
-    "doesNotExist": "The page you are looking for does <serif>not exist</serif>."
+    "title": "Page <serif>not found</serif>.",
+    "description": "The link may be broken, or the page may have moved."
   },
   "bookshelf": {
     "title": "Bookshelf",
