@@ -18,16 +18,6 @@ export const artifacts = {
   "ai-engineering-speculative-decoding": dynamic(
     () => import("@/artifacts/ai-engineering-speculative-decoding")
   ),
-  "casio-ac-reset": dynamic(() => import("@/artifacts/casio-ac-reset")),
-  "casio-cover-clips": dynamic(() => import("@/artifacts/casio-cover-clips")),
-  "casio-lcd-holder": dynamic(() => import("@/artifacts/casio-lcd-holder")),
-  "casio-photo-cropper": dynamic(
-    () => import("@/artifacts/casio-photo-cropper")
-  ),
-  "casio-reflector-peel": dynamic(
-    () => import("@/artifacts/casio-reflector-peel")
-  ),
-  "casio-watch-photo": dynamic(() => import("@/artifacts/casio-watch-photo")),
   "claude-code-bash-mode": dynamic(
     () => import("@/artifacts/claude-code-bash-mode")
   ),
