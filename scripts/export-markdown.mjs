@@ -1,11 +1,12 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import domino from "@mixmark-io/domino";
 import TurndownService from "turndown";
 import { gfm } from "turndown-plugin-gfm";
 
-const exportDir = "out";
+const exportDir = fileURLToPath(new URL("../out", import.meta.url));
 const nonContentDirectories = new Set(["404", "_next", "_not-found"]);
 const publicContentCrawlers = ["GPTBot", "ClaudeBot", "Google-Extended"];
 const turndown = new TurndownService({
