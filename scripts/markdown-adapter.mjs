@@ -1,6 +1,8 @@
-export default {
+import { exportMarkdown } from "./markdown-export.mjs";
+
+const markdownAdapter = {
   name: "markdown-export",
-  async onBuildComplete() {
-    await import("./export-markdown.mjs");
-  },
+  onBuildComplete: exportMarkdown,
 };
+
+export default markdownAdapter;
