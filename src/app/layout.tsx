@@ -137,6 +137,7 @@ export const metadata: Metadata = {
 const RootLayout = async ({ children }: { children: ReactNode }) => {
   const locale = await getLocale();
   const messages = await getMessages();
+  const googleAnalyticsId = process.env.GOOGLE_ANALYTICS_ID;
 
   return (
     <html lang={locale} className="scroll-smooth">
@@ -154,7 +155,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
           </ScrollContainer>
         </NextIntlClientProvider>
 
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} />
+        {googleAnalyticsId && <GoogleAnalytics gaId={googleAnalyticsId} />}
       </body>
     </html>
   );
