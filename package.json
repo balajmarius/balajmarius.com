@@ -35,7 +35,6 @@
   "devDependencies": {
     "@commitlint/cli": "^20.2.0",
     "@commitlint/config-conventional": "^20.2.0",
-    "@mixmark-io/domino": "^2.3.0",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^25.0.3",
     "@types/react": "^19.2.14",
@@ -46,8 +45,6 @@
     "oxfmt": "^0.34.0",
     "oxlint": "^1.49.0",
     "tailwindcss": "^4.1.18",
-    "turndown": "^7.2.5",
-    "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^5.9.3"
   }
 }
