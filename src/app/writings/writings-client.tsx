@@ -32,7 +32,7 @@ const WritingsContent = ({ posts }: WritingsContentProps) => {
           </Link>
 
           <Typography variant="h1" display="block">
-            {t.rich("posts.sometimesIWrite", {
+            {t.rich("posts.thingsIveWritten", {
               serif: (chunks: ReactNode) => (
                 <span className="font-serif text-blue-500 italic">
                   {chunks}
