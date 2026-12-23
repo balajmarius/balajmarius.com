@@ -6,18 +6,6 @@ export const artifacts = {
   "ai-engineering-book": dynamic(
     () => import("@/artifacts/ai-engineering-book")
   ),
-  "ai-engineering-kv-cache": dynamic(
-    () => import("@/artifacts/ai-engineering-kv-cache")
-  ),
-  "ai-engineering-quantization": dynamic(
-    () => import("@/artifacts/ai-engineering-quantization")
-  ),
-  "ai-engineering-request-timeline": dynamic(
-    () => import("@/artifacts/ai-engineering-request-timeline")
-  ),
-  "ai-engineering-speculative-decoding": dynamic(
-    () => import("@/artifacts/ai-engineering-speculative-decoding")
-  ),
   "claude-code-bash-mode": dynamic(
     () => import("@/artifacts/claude-code-bash-mode")
   ),

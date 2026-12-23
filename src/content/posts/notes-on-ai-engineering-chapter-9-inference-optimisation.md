@@ -44,12 +44,6 @@ total latency ≈ TTFT + TPOT × (number of output tokens - 1)
 
 Input length primarily affects prefill and TTFT. Output length determines the number of sequential decoding steps and therefore has a large effect on total latency.
 
-<Artifact
-  name="ai-engineering-request-timeline"
-  title="Time to first token and time per output token on a request timeline"
-  className="min-h-27 sm:min-h-34 md:min-h-36 lg:min-h-53"
-/>
-
 ### FLOPs and FLOP/s
 
 - A _FLOP_ is one floating-point operation.
@@ -78,13 +72,6 @@ Because prefill and decode have different resource requirements, a large serving
 
 _Quantization_ represents model values with fewer bits. It reduces the memory footprint and can increase throughput. Weight-only quantization is popular because it is effective and relatively easy to apply, although aggressive quantization can affect model quality.
 
-<Artifact
-  name="ai-engineering-quantization"
-  title="FP32 and INT8 weight storage"
-  className="min-h-32 sm:min-h-40 md:min-h-43"
-  caption="Same network, fewer bits per weight."
-/>
-
 _Distillation_ trains a smaller student model to imitate a larger teacher model. This produces a genuinely smaller model that can be cheaper and faster, but it might not preserve all of the teacher’s capabilities.
 
 _Pruning_ removes neural-network components or sets less useful parameters to zero. It can create a smaller or sparser model, but practical speed improvements depend on whether the hardware can exploit the resulting sparsity.
@@ -101,13 +88,6 @@ Speculative decoding addresses the sequential generation bottleneck:
 The target model is not checking whether the draft is factually correct. It checks whether the proposed tokens are compatible with what the target model would generate.
 
 This can be faster because verifying several tokens in parallel is more efficient than generating them one at a time with the target model. It works best when the draft model is fast and its acceptance rate is high. Structured outputs such as code can have high acceptance rates because many tokens are relatively predictable.
-
-<Artifact
-  name="ai-engineering-speculative-decoding"
-  title="One round of speculative decoding"
-  className="min-h-39 sm:min-h-46 md:min-h-49"
-  caption="This round keeps five draft tokens and adds a replacement."
-/>
 
 Speculative decoding is not automatically faster or cheaper. If many draft tokens are rejected, the system pays for draft generation and verification while making little progress.
 
@@ -146,13 +126,6 @@ Attention optimization falls into three broad groups:
   - Operator fusion and improved memory-access patterns
 
 PagedAttention divides the cache into non-contiguous blocks, which reduces fragmentation and enables more flexible memory use. Kernel optimization solves a related but different problem: it accelerates computation and reduces unnecessary data movement rather than primarily shrinking the cache.
-
-<Artifact
-  name="ai-engineering-kv-cache"
-  title="The KV cache during one decoding step"
-  className="min-h-35 sm:min-h-41 md:min-h-44"
-  caption="Each layer reuses earlier keys and values and appends a new pair."
-/>
 
 ## Service-level optimization
 
